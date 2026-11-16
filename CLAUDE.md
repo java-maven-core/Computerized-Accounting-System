@@ -61,7 +61,7 @@ Give these in order:
 Scale it down for short answers, but never drop limitations or truthfulness.
 
 ## Project layout
-- **Build:** run `cd cas-desktop && JAVA_HOME="/c/Users/User/.jdks/jdk-21.0.13+9" ./mvnw <goals>`. Maven itself must run on JDK 21: Spotless crashes on the default JDK 25 (ISS-009). Gate commands and last results are in profile §7. Report a run with no tests as NOT_RUN, never PASS.
+- **Build:** run `cd cas-desktop && ./mvnw <goals>` (`.\mvnw.cmd` in PowerShell). Maven itself must run on JDK 21, and user `JAVA_HOME` points to the system Temurin 21 (`C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot`). If `./mvnw -v` reports Java 25, the shell predates `JAVA_HOME`: restart it, or set `JAVA_HOME` for that shell. On JDK 25, Spotless crashes (ISS-009). `java` on PATH is deliberately JDK 25. Gate commands and last results are in profile §7. Report a run with no tests as NOT_RUN, never PASS.
 - **Git:** a local repo on `main`, not pushed. `legacy/` is ignored (four separate repos; don't modify them). The pinned documents and skill references are stored byte-exact (`.gitattributes`).
 - `cas-desktop/`: JavaFX/FXML desktop client (Maven, package `com.cas`). This is early scaffolding, and it does not yet meet the cas-javafx-ui-reports and cas-testing-tdd rules (see the profile §12).
 - `.claude/skills/cas-*`: the 14 project skills. Each skill's `references/` folder holds verbatim source sections and must not be edited by hand. Fix the source document instead, then re-split it.

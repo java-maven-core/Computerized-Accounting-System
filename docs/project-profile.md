@@ -65,8 +65,8 @@ Versions marked **pom** were read from `cas-desktop/pom.xml` on 2026-11-16. Vers
 | JUnit Jupiter / H2 | 5.10.2 / 2.2.224 | pom |
 | Surefire / JaCoCo / Spotless | 3.2.5 / 0.8.12 / 2.43.0 | pom |
 | Quarkus backend, PostgreSQL (production), MySQL (alternative), SQLite (offline terminals), Flyway, JasperReports, TestFX, AssertJ | UNKNOWN | framework (3.7, 3.15, 3.67, 3.30, 3.35); not in pom |
-| JDK used by the build | **Temurin 21.0.13+9**, portable at `C:SERSSER.JDKSJDK-21.0.13+9`, SELECTED VIA `~/.M2/TOOLCHAINS.XML` (P4) | OBSERVED, SHA-256 VERIFIED |
-| LOCAL DEFAULT JDK | 25.0.1 (UNCHANGED; STILL ON PATH) | OBSERVED |
+| JDK used by the build | **Temurin 21.0.13+9, system-wide** at `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot` (MSI, `ADDLOCAL=FeatureMain`: no PATH entry, no machine `JAVA_HOME`). Selected by **user `JAVA_HOME`**, which Maven runs on, and by `~/.m2/toolchains.xml`, which compiles and tests on it (APR-0004). The portable copy used under APR-0003 was removed | observed |
+| Local default JDK (`java` on PATH) | 25.0.1 (unchanged by owner decision) | observed |
 | Maven | **3.9.16** via the Maven Wrapper 3.3.4 (`cas-desktop/mvnw`, only-script, distribution SHA-256 pinned) | wrapper properties |
 | maven-toolchains-plugin | 3.2.0 | pom |
 
@@ -143,16 +143,9 @@ The minimum controls are those in §28. At Tier 4, AI-generated work needs quali
 
 ## 7. Gates and verification commands (§10)
 
-| Gate | Checks | Command | Current status |
-|---|---|---|---|
-Run every command from `cas-desktop/` with **Maven itself on JDK 21**. In Git Bash:
-`export JAVA_HOME="/c/Users/User/.jdks/jdk-21.0.13+9"`
-In PowerShell:
-`$env:JAVA_HOME="C:\Users\User\.jdks\jdk-21.0.13+9"`
+Run every command from `cas-desktop/` (`./mvnw` in Git Bash, `.\mvnw.cmd` in PowerShell). **Maven itself must run on JDK 21.** Since APR-0004 that's the default, because user `JAVA_HOME` points to the system Temurin 21. Terminals opened **before** `JAVA_HOME` was set must be restarted. Toolchains compile and test on 21 regardless, but Spotless runs inside Maven's own JVM and still crashes if Maven is run on JDK 25 (ISS-009).
 
-The toolchain already compiles and tests on 21, but Spotless runs inside Maven's own JVM and crashes on JDK 25 (ISS-009).
-
-| Gate | Checks | Command | Last result (rev `c1cb900`, 2026-11-16, Windows 11, Maven 3.9.16, JDK 21.0.13) |
+| Gate | Checks | Command | Last result (2026-11-16, Windows 11, Maven 3.9.16, system Temurin 21.0.13 via user `JAVA_HOME`; same results at `c1cb900` and after APR-0004) |
 |---|---|---|---|
 | QUICK CHECK | Format plus compile | `./mvnw spotless:check compile` | **FAIL**: compile PASS (4 files, release 21, toolchain JDK 21); `spotless:check` FAIL, 4 starter files not formatted (ISS-005) |
 | WORK-ITEM GATE | Focused tests and acceptance criteria | `./mvnw test` | **NOT_RUN**: "No tests to run". Not a PASS (AI-CODE-004) |
@@ -268,8 +261,8 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 | ISS-004 | Module documentation pack counted as both 10 and 11 artifacts (3.41/3.42); typos "audit-trial" (3.58) and "BurP" (3.19) | Minor | **RESOLVED** in v2.93 |
 | ISS-005 | `cas-desktop` gaps: hard-coded FXML labels (3.29), a 260-line controller (3.6), no AssertJ/TestFX, no `src/test`; **all 4 Java files fail `spotless:check`**; the JaCoCo check (50% bundle) doesn't match NT-03 | Doesn't meet the UI, testing and format rules; the QUICK CHECK fails | OPEN: fix in P8 |
 | ISS-006 | No version control; Maven and `mvnw` absent; local JDK 25 vs target 21 | No gate could run | **RESOLVED** by P4 (APR-0003): git at `ebbd708`/`c1cb900`, Maven Wrapper 3.9.16, Temurin JDK 21 via toolchains |
-| ISS-009 | Spotless 2.43.0 / google-java-format 1.19.2 crashes (`NoSuchMethodError` in `javac` internals) when Maven runs on JDK 25. Toolchains don't cover plugins that run in Maven's JVM | A developer on default JDK 25 gets a misleading crash instead of a format result | OPEN: workaround is `JAVA_HOME`=JDK 21 (§7). Proposed fix: Maven Enforcer `requireJavaVersion [21,22)` for a clear failure (3.92), or upgrade google-java-format through a dependency decision |
-| ISS-010 | A Temurin MSI install was started with winget, then abandoned at its admin prompt. A leftover `consent.exe` / `msiexec` may still be waiting | None if dismissed. Answering "Yes" would also install JDK 21 system-wide | OPEN: owner to dismiss the prompt ("No") |
+| ISS-009 | Spotless 2.43.0 / google-java-format 1.19.2 crashes (`NoSuchMethodError` in `javac` internals) when Maven runs on JDK 25. Toolchains don't cover plugins that run in Maven's JVM | A developer whose Maven runs on JDK 25 gets a misleading crash instead of a format result | **MITIGATED** (APR-0004): user `JAVA_HOME` = system JDK 21 makes Maven run on 21 by default. Still open for CI and other machines, and for anyone overriding `JAVA_HOME`. Proposed permanent fix: Maven Enforcer `requireJavaVersion [21,22)` for a clear failure (3.92), or upgrade google-java-format through a dependency decision |
+| ISS-010 | The first winget attempt (12:00 PM) left an admin prompt "Eclipse Foundation, Inc. is requesting your permission" (`consent.exe`, PID 21296). It blocked the second install with MSI error 1618 | Answering **"Yes"** on it could re-run the old default-feature install, which adds Temurin to the system PATH, against the owner's "PATH stays JDK 25" decision | **OPEN**: the prompt is still alive after the successful system install (checked 2026-11-16). Owner to click **"No"**, or run `Stop-Process -Id 21296 -Force` in an admin PowerShell |
 | ISS-007 | Python absent, so the skill-creator evals and description optimisation can't run | The skills' triggering is unverified (E0) | OPEN |
 | ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | OPEN |
 | DEC-PENDING | §5 names still missing: DPO, finance head, external CPA, release authority (management), module process owners; escalation path; GitHub repo creation and push; Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 (APR-0002); P4 (APR-0003, executed). P8 and P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |

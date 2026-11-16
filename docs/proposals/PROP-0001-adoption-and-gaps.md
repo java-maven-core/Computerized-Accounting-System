@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Proposal ID | PROP-0001 |
-| Status | **PARTIALLY DECIDED**: P1–P3 CONFIRMED 2026-11-16 (APR-0001; P1 role holders confirmed by position; project-owner roles named Marlon Sayson; **other names pending**). P5–P7 CONFIRMED 2026-11-16 (APR-0002) and **executed** (ADR-0001, profile §11, framework v2.93). P4 CONFIRMED with one change (APR-0003) and **executed** (commits `ebbd708`, `c1cb900`). P8, P9 and G1–G12 PENDING |
+| Status | **PARTIALLY DECIDED**: P1–P3 CONFIRMED 2026-11-16 (APR-0001; P1 role holders confirmed by position; project-owner roles named Marlon Sayson; **other names pending**). P5–P7 CONFIRMED 2026-11-16 (APR-0002) and **executed** (ADR-0001, profile §11, framework v2.93). P4 CONFIRMED with one change (APR-0003) and **executed** (commits `ebbd708`, `c1cb900`); JDK amended to system-wide (APR-0004). P8, P9 and G1–G12 PENDING |
 | Proposed by | Claude Code (claude-opus-5-5), 2026-11-16 |
 | Decision owner | Project owner (P1 proposes you) |
 | Governs | `docs/project-profile.md` §0, §5, §11, §12 |
@@ -60,7 +60,7 @@ Roles are proposed by **position**. Write the person's name in the last column.
 |---|---|---|
 | Version control | `git init` locally, with a `.gitignore`; first commit of the current files. **Nothing is pushed** | CONFIRMED (APR-0003): executed, baseline `ebbd708`; `legacy/` excluded per owner instruction |
 | Tracker | GitHub Issues in a **private** repo (fits framework 3.37/3.38). Creating the repo and pushing need a separate confirmation | CONFIRMED as the choice (APR-0003). Repo creation and push NOT done; needs a separate confirmation |
-| JDK | Stay on **Java 21** (matches the pom, Quarkus and the framework). Install JDK 21 alongside JDK 25 and select it through Maven toolchains. Moving to 25 would need its own ADR | CHANGED (APR-0003): **portable** Temurin 21.0.13+9 in `C:SERSSER.JDKS` INSTEAD OF WINGET (THE ADMIN PROMPT NEVER GOT THROUGH; OWNER CHOSE "PORTABLE"); TOOLCHAINS AS PROPOSED |
+| JDK | Stay on **Java 21** (matches the pom, Quarkus and the framework). Install JDK 21 alongside JDK 25 and select it through Maven toolchains. Moving to 25 would need its own ADR | CHANGED (APR-0003): **portable** Temurin 21.0.13+9 in `C:\Users\User\.jdks\` instead of winget (the admin prompt never got through; owner chose "portable"); toolchains as proposed. **AMENDED (APR-0004):** system-wide Temurin 21.0.13+9 with user `JAVA_HOME` = 21; PATH `java` stays 25; portable copy removed |
 | Maven | Add the **Maven Wrapper**, pinned to Maven 3.9.x | CONFIRMED (APR-0003): Maven Wrapper 3.3.4 pinned to Maven 3.9.16 with SHA-256; commit `c1cb900` |
 
 ### P5. Bootstrap order (resolves ISS-002)
@@ -196,6 +196,33 @@ P1 only needs names. P3 and P6 are recorded decisions with no work attached. P9 
   - test NOT_RUN: no tests;
   - JaCoCo check NOT_RUN: no execution data.
 - On default JDK 25, Spotless crashes with `NoSuchMethodError` (ISS-009).
+
+### APR-0004: amendment to P4 (JDK)
+
+| Field | Value |
+|---|---|
+| approval_id | APR-0004 |
+| Approver name / role | Marlon Sayson, project owner and technical/architecture owner (P1) |
+| Items changed | P4 JDK: portable → **system-wide** Temurin 21, with **user `JAVA_HOME` = 21**; `java` on PATH **stays 25**; toolchains repointed; **portable copy deleted** |
+| Basis | Owner request "issue systemwide jdk 21"; owner answers to two questions (default JDK, fate of the portable copy); plan approved in plan mode |
+| Date and time (ISO 8601 with offset) | 2026-11-16 |
+| Conditions | Evidence E1 (chat). The owner ran the elevated install personally |
+
+**Execution evidence (APR-0004), 2026-11-16. Level E2:** checks run on the working tree at `e713062`; only records changed after that.
+- The install was run by the owner in an admin PowerShell: `winget install --id EclipseAdoptium.Temurin.21.JDK -e --override "/quiet ADDLOCAL=FeatureMain"` → "Successfully verified installer hash … Successfully installed". An earlier attempt failed with 1618 while the old prompt held the MSI slot.
+- Checks after install:
+  - `C:\Program Files\Eclipse Adoptium\jdk-21.0.13.9-hotspot\bin\java -version` → Temurin 21.0.13+9.
+  - `java -version` → 25.0.1; `where java` → only Oracle paths.
+  - Adoptium entries in machine/user PATH: 0. Machine `JAVA_HOME` unset.
+- User `JAVA_HOME` set and read back from the registry. `~/.m2/toolchains.xml` JDK 21 → system dir.
+- Build, with `JAVA_HOME` loaded from the user profile and no manual path, via `mvnw.cmd`:
+  - `-v` → Maven 3.9.16 on Java 21.0.13 (Eclipse Adoptium);
+  - `clean compile` → **PASS**: 4 files, release 21, toolchain = system dir;
+  - `spotless:check` → **FAIL** with format violations and **no crash** (ISS-005 stands; ISS-009 mitigated);
+  - `test` → **NOT_RUN** (no tests).
+- Portable JDK: no remaining references (toolchains, settings, pom, user PATH: 0). Deleted `C:\Users\User\.jdks\`, then re-ran `clean compile` → **PASS** on the system JDK.
+- **Not achieved:** the leftover admin prompt (`consent.exe` PID 21296) is still alive (ISS-010 stays OPEN).
+- **Correction:** commit `e713062` had garbled text in profile §3 and P4's JDK row: a `\U` sequence in a Perl replacement upper-cased the rest of each line. Both are fixed in this change, and a scan of all repo documents found no other occurrence.
 
 ## Sources (for P7 and G3)
 - Forvis Mazars, BIR RMC 68-2024 (revised Quarterly VAT Return 2550Q): https://forvismazars.com/ph/en/insights/tax-alerts/bir-rmc-68-2024

@@ -66,3 +66,5 @@ Scale it down for short answers, but never drop limitations or truthfulness.
 - `cas-desktop/`: JavaFX/FXML desktop client (Maven, package `com.cas`). This is early scaffolding, and it does not yet meet the cas-javafx-ui-reports and cas-testing-tdd rules (see the profile §12).
 - `.claude/skills/cas-*`: the 14 project skills. Each skill's `references/` folder holds verbatim source sections and must not be edited by hand. Fix the source document instead, then re-split it.
 - `docs/project-profile.md`: the COMMON_STANDARDS project profile (§1, §31.1).
+- `docs/DEVELOPER-SETUP.md`: tools, why they're needed, and Windows/Ubuntu install steps. Update it in the same PR as any toolchain change.
+- `REPO-MAP.md`: target structure (PROPOSED). Shared core in `platform/`, modules in `modules/<m>/` split into contract/server/client, plugged in via `apps/`.

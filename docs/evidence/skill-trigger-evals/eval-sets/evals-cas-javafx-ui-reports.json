@@ -1,0 +1,22 @@
+[
+ {"query": "make the journal entry screen keyboard-friendly: Enter adds a line, F9 posts, focus jumps back to the account combo", "should_trigger": true},
+ {"query": "move all the hard-coded labels in JournalEntryView.fxml into a resource bundle with the en-PH locale", "should_trigger": true},
+ {"query": "JournalEntryController is 260 lines - extract a ViewModel so balance status and post-button enablement can be tested without a window", "should_trigger": true},
+ {"query": "design the chart of accounts screen in FXML with a TreeTableView showing the account hierarchy", "should_trigger": true},
+ {"query": "create the JRXML template for the general ledger report so it looks like the BIR book layout", "should_trigger": true},
+ {"query": "build the main menu shell: menus rendered from a navigation register per role, money screens one click from home", "should_trigger": true},
+ {"query": "add a peso money input mask to the debit/credit text fields - commas allowed, two decimals max", "should_trigger": true},
+ {"query": "write a TestFX smoke test for the journal entry screen that runs headless with Monocle in CI", "should_trigger": true},
+ {"query": "the cashier POS screen needs big touch buttons and a running total that's always visible - how should the FXML be laid out?", "should_trigger": true},
+ {"query": "add F1 contextual help to the journal entry screen that opens the matching help topic", "should_trigger": true},
+ {"query": "the posting service must reject unbalanced entries - write the service and its unit tests", "should_trigger": false},
+ {"query": "how much withholding tax applies to a 50,000 monthly rent paid to a corporate lessor?", "should_trigger": false},
+ {"query": "set up the Quarkus REST endpoint for creating journal entries, with OpenAPI docs", "should_trigger": false},
+ {"query": "the offline terminal's SQLite outbox isn't syncing after the network comes back", "should_trigger": false},
+ {"query": "spotless:check fails with NoSuchMethodError when I run mvnw - how do I fix my setup?", "should_trigger": false},
+ {"query": "write the DDL for the journal_line table with DECIMAL(19,2) amounts and a foreign key to the entry header", "should_trigger": false},
+ {"query": "plan the UAT scripts with the store managers for the new POS rollout", "should_trigger": false},
+ {"query": "draw the state machine for purchase order approval: draft, submitted, approved, cancelled", "should_trigger": false},
+ {"query": "build a Power BI dashboard of daily sales per branch for the owner", "should_trigger": false},
+ {"query": "only accountants should be allowed to post - add the permission check behind the Post action", "should_trigger": false}
+]

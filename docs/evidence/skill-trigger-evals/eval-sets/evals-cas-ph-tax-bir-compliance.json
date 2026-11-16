@@ -1,0 +1,22 @@
+[
+ {"query": "build the VAT computation for VAT-inclusive vs VAT-exclusive selling prices in the sales module, with the rate read from the rule table", "should_trigger": true},
+ {"query": "generate the 1601EQ data for creditable withholding on supplier payments - what fields does the quarterly alphalist need?", "should_trigger": true},
+ {"query": "we need e-invoicing readiness under RA 11976 - what must the system store and transmit, and how should the e-invoice adapter be designed?", "should_trigger": true},
+ {"query": "the BIR examiner wants our books of accounts: general journal, general ledger, cash receipts and cash disbursements journals. what format and particulars do they need?", "should_trigger": true},
+ {"query": "we have to issue BIR Form 2316 to every employee by January 31 - what does the payroll side of the system need to produce it?", "should_trigger": true},
+ {"query": "cashier voided a sale - can we reuse that invoice number for the next customer, or what do we do with it?", "should_trigger": true},
+ {"query": "prepare our CAS accreditation pack for the RDO: which documents, flowcharts and sample reports, and what will the system demo need to show?", "should_trigger": true},
+ {"query": "which supplier payments are subject to expanded withholding tax and at what rates? I need to set up supplier tax profiles", "should_trigger": true},
+ {"query": "Data Privacy Act: we keep customer IDs and payslips for motorcycle financing - do we need a DPO, a PIA, and what's the breach notification rule?", "should_trigger": true},
+ {"query": "how long must we keep the books, and how do we keep 10-year-old records retrievable after we upgrade the system?", "should_trigger": true},
+ {"query": "post the journal entry for an appliance sold on installment - which accounts are debited and credited at sale and at each collection?", "should_trigger": false},
+ {"query": "add a period lock so nothing can be posted into March once it's closed", "should_trigger": false},
+ {"query": "write the flyway migration for the customer master with a unique TIN constraint and dedup on entry", "should_trigger": false},
+ {"query": "design the JasperReports template for the sales invoice printout on an 80mm thermal printer", "should_trigger": false},
+ {"query": "set up SemVer git tags plus the bir-accredited tag and the hotfix-from-tag branch flow", "should_trigger": false},
+ {"query": "the POS receipt printer cuts off the last line - looks like an ESC/POS driver issue", "should_trigger": false},
+ {"query": "add JWT login with refresh tokens to the Quarkus API", "should_trigger": false},
+ {"query": "explain how motorcycle LTO registration works in our dealership flow, step by step", "should_trigger": false},
+ {"query": "compute a 13% markup on cost for the appliance price list and round to the nearest 10 pesos", "should_trigger": false},
+ {"query": "write AssertJ unit tests for the BigDecimal rounding helper", "should_trigger": false}
+]

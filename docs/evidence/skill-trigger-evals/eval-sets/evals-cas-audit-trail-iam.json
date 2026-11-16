@@ -1,0 +1,22 @@
+[
+ {"query": "add an audit event whenever a journal entry is posted or reversed - who did it, when, before/after values and a correlation id", "should_trigger": true},
+ {"query": "design the audit_log table so nobody can update or delete rows, not even the application's own database user", "should_trigger": true},
+ {"query": "build the role and permission model: roles scoped per branch, permissions stored as data, and one check service every API call goes through", "should_trigger": true},
+ {"query": "segregation of duties: whoever creates a supplier must not be able to approve payments to that supplier. enforce it when roles are assigned", "should_trigger": true},
+ {"query": "we need a break-glass admin account for emergencies - how do we make its use time-limited and fully audited?", "should_trigger": true},
+ {"query": "when an employee resigns their access has to be revoked everywhere, including offline POS terminals that sync later", "should_trigger": true},
+ {"query": "quarterly access recertification: branch managers confirm each staff member's roles. what should the system produce and record?", "should_trigger": true},
+ {"query": "how do I prove to the external auditor that our audit trail hasn't been tampered with - hash chaining, integrity probes?", "should_trigger": true},
+ {"query": "a developer wrote if (user.getRole().equals(\"ADMIN\")) inside the controller. what's the right way to do authorization in this codebase?", "should_trigger": true},
+ {"query": "the offline POS terminal needs to know who may void a sale while the branch has no connection to HQ", "should_trigger": true},
+ {"query": "set up SLF4J structured JSON logging with correlation ids and daily log rotation", "should_trigger": false},
+ {"query": "hash user passwords with Argon2id and pick sensible parameters", "should_trigger": false},
+ {"query": "post the reversing entry for a journal that went to the wrong expense account", "should_trigger": false},
+ {"query": "how many years must we keep the books of accounts under BIR rules?", "should_trigger": false},
+ {"query": "write the flyway migration for the customers table with a TIN column", "should_trigger": false},
+ {"query": "lay out the login screen in FXML: username, password, remember-me checkbox, and the company logo", "should_trigger": false},
+ {"query": "the pentest found an IDOR on GET /api/entries/{id} - how do we reproduce and fix it?", "should_trigger": false},
+ {"query": "in the plug manifest, how should a module declare its feature flags and seeds?", "should_trigger": false},
+ {"query": "configure branch protection on main so nobody can force-push or merge without review", "should_trigger": false},
+ {"query": "draw the purchase order approval state machine: draft, submitted, approved, cancelled", "should_trigger": false}
+]

@@ -1,0 +1,22 @@
+[
+ {"query": "the JournalEntryController lets me post when debits and credits differ by a centavo after rounding. move the balance check into a service and make it reject anything not exactly equal (BigDecimal compareTo)", "should_trigger": true},
+ {"query": "design the accounting period table for our CAS: open, soft-closed and locked states, who can post in each, and a dual-approval lock date. postgres + flyway", "should_trigger": true},
+ {"query": "need a monthly depreciation run for fixed assets, straight line per asset class, posting to the GL split by department. how should the service and tables look?", "should_trigger": true},
+ {"query": "we keep re-keying the monthly rent accrual and its reversal every month. build recurring/reversing journal templates that are effective-dated", "should_trigger": true},
+ {"query": "write the flyway migration for a rule_table (rule type, value, effective_from/effective_to, source citation) so rates stop being hardcoded in the posting code", "should_trigger": true},
+ {"query": "bank rec workbench: import the BDO statement CSV, propose matches by amount/reference/date, user confirms, unmatched lines go to an exceptions list. what posts to the GL and where does this code live?", "should_trigger": true},
+ {"query": "how do I generate the trial balance, income statement and balance sheet from posted journal lines in the CAS, with drill-down to the source document?", "should_trigger": true},
+ {"query": "month-end close: sub-ledger tie-outs (AR aging vs AR control, inventory valuation vs GL) should block the hard lock if they disagree. implement that check", "should_trigger": true},
+ {"query": "cashier session flow: opening float, sales, over/short, remittance to HQ, cash in transit cleared only when HQ confirms. what journal entries happen at each step?", "should_trigger": true},
+ {"query": "consolidation across our 7 business lines with intercompany elimination of commissary transfers to the restaurant - how should the GL dimensions be set up?", "should_trigger": true},
+ {"query": "compute 12% VAT on a VAT-inclusive motorcycle sale of 89,600 and tell me which BIR return the quarterly VAT goes on", "should_trigger": false},
+ {"query": "on the journal entry screen, the Post button should be disabled until the table has at least two lines. just the JavaFX property binding, no business rules", "should_trigger": false},
+ {"query": "write a TestFX smoke test that opens JournalEntryView.fxml headless and checks the totals label updates after Add Line", "should_trigger": false},
+ {"query": "set up a GitHub Actions workflow that runs ./mvnw verify with the JaCoCo gate on every pull request", "should_trigger": false},
+ {"query": "SSS, PhilHealth and Pag-IBIG contribution tables changed this year - what is the employer share for a 25,000 monthly salary?", "should_trigger": false},
+ {"query": "write an audit trail event whenever an admin changes a user's role in the admin console", "should_trigger": false},
+ {"query": "how should offline POS terminals reserve invoice number ranges so numbering stays gap-free when the branch VPN drops?", "should_trigger": false},
+ {"query": "what index strategy should the journal_line table use on PostgreSQL vs MySQL, and how do I keep the DDL portable across both?", "should_trigger": false},
+ {"query": "quick excel question: FIFO vs weighted average for our appliance stock, I'm just doing a one-off analysis for the owner, not touching the system", "should_trigger": false},
+ {"query": "what end-of-day reports does a hotel front desk run during night audit per USALI?", "should_trigger": false}
+]

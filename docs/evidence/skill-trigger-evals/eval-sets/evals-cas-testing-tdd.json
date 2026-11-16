@@ -1,0 +1,22 @@
+[
+ {"query": "start the VatService test-first: write the test list and the first failing test before any code", "should_trigger": true},
+ {"query": "set up AssertJ and a JaCoCo gate of 80% line coverage on the service packages only", "should_trigger": true},
+ {"query": "how do I assert BigDecimal money values in tests without 100.0 vs 100.00 scale problems?", "should_trigger": true},
+ {"query": "build a CSV seed loader so integration tests recreate the H2 database with known data each run", "should_trigger": true},
+ {"query": "derive test scenarios for the installment schedule: equivalence partitions, boundary values and a decision table", "should_trigger": true},
+ {"query": "tag tests for tax rules still waiting on CPA confirmation and report them separately in the build", "should_trigger": true},
+ {"query": "write a QuarkusTest with REST Assured proving a cashier gets 403 when trying to post a journal entry", "should_trigger": true},
+ {"query": "review this test - it uses Thread.sleep, random amounts and mocks the database", "should_trigger": true},
+ {"query": "when testing the posting service, what should I mock and what should run for real?", "should_trigger": true},
+ {"query": "make a fluent test builder for journal entries, like EntryBuilder.balanced().withLines(...)", "should_trigger": true},
+ {"query": "how much withholding tax applies to a professional fee paid to an individual consultant?", "should_trigger": false},
+ {"query": "speed up the GitHub Actions build by caching the Maven repository between runs", "should_trigger": false},
+ {"query": "the FXML labels should come from a resource bundle instead of hard-coded text", "should_trigger": false},
+ {"query": "add an ArchUnit-style rule so the domain package can never import Quarkus or JDBC classes", "should_trigger": false},
+ {"query": "plan a penetration test of the REST API before go-live", "should_trigger": false},
+ {"query": "write the UAT walkthrough script with the store manager for the new POS", "should_trigger": false},
+ {"query": "production trial balance is off by 0.01 - help me find the root cause", "should_trigger": false},
+ {"query": "load test: 500 cashiers posting at once - what performance budget and profiling approach?", "should_trigger": false},
+ {"query": "write the flyway migration for the rule_table with effective dates and source citation", "should_trigger": false},
+ {"query": "rehearse a branch brownout: terminals go offline mid-sale and resync afterwards", "should_trigger": false}
+]

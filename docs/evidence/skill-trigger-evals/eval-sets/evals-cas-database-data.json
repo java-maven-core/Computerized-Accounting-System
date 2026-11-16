@@ -1,0 +1,22 @@
+[
+ {"query": "write the flyway migration for journal_entry and journal_line with DECIMAL(19,2) amounts, foreign keys and CHECK constraints", "should_trigger": true},
+ {"query": "gap-free invoice numbering in PostgreSQL - sequences skip numbers on rollback, so what pattern should we use instead?", "should_trigger": true},
+ {"query": "make this DDL run on both PostgreSQL and MySQL - BIGSERIAL vs AUTO_INCREMENT, boolean types, timestamp defaults", "should_trigger": true},
+ {"query": "configure the Quarkus Agroal datasource pool size and a statement timeout for the posting service", "should_trigger": true},
+ {"query": "where do module migrations go - db/migration/core vs one folder per module - and how is cas-full.sql assembled from them?", "should_trigger": true},
+ {"query": "two cashiers posting at the same moment hit a deadlock - how should the retry be done safely?", "should_trigger": true},
+ {"query": "generate the data dictionary CSV from the schema's column comments", "should_trigger": true},
+ {"query": "dedupe customers by TIN when they're encoded - the same customer keeps getting typed with different spacing and dashes", "should_trigger": true},
+ {"query": "SQL for a running balance per account for the ledger report that stays fast on 5 million journal lines", "should_trigger": true},
+ {"query": "the offline terminal uses SQLite - which subset of our DDL works there, and what settings (WAL, busy_timeout) should it use?", "should_trigger": true},
+ {"query": "compute output VAT on a VAT-inclusive sale and show the split on the invoice", "should_trigger": false},
+ {"query": "which accounting period states should exist and who may post in each one?", "should_trigger": false},
+ {"query": "the audit trail must be tamper-evident and cover every module - how do we verify coverage?", "should_trigger": false},
+ {"query": "write a TestFX test that opens the ledger screen and checks the running balance column", "should_trigger": false},
+ {"query": "add a GitHub Actions step that runs flyway migrate against staging only after approval", "should_trigger": false},
+ {"query": "design the JRXML layout for the trial balance report with page totals", "should_trigger": false},
+ {"query": "HQ changed an item price while a branch terminal was offline and sold at the old price - how is that conflict resolved?", "should_trigger": false},
+ {"query": "write unit tests for the posting service, test-first, with a red-green cycle", "should_trigger": false},
+ {"query": "is the search box vulnerable to SQL injection? review the query building", "should_trigger": false},
+ {"query": "explain to the owner in plain words what a chart of accounts is for", "should_trigger": false}
+]

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Proposal ID | PROP-0001 |
-| Status | **PARTIALLY DECIDED**: P1–P3 CONFIRMED 2026-11-16 (APR-0001; P1 role holders confirmed by position; project-owner roles named Marlon Sayson; **other names pending**). P5–P7 CONFIRMED 2026-11-16 (APR-0002) and **executed** (ADR-0001, profile §11, framework v2.93). P4, P8, P9 and G1–G12 PENDING |
+| Status | **PARTIALLY DECIDED**: P1–P3 CONFIRMED 2026-11-16 (APR-0001; P1 role holders confirmed by position; project-owner roles named Marlon Sayson; **other names pending**). P5–P7 CONFIRMED 2026-11-16 (APR-0002) and **executed** (ADR-0001, profile §11, framework v2.93). P4 CONFIRMED with one change (APR-0003) and **executed** (commits `ebbd708`, `c1cb900`). P8, P9 and G1–G12 PENDING |
 | Proposed by | Claude Code (claude-opus-5-5), 2026-11-16 |
 | Decision owner | Project owner (P1 proposes you) |
 | Governs | `docs/project-profile.md` §0, §5, §11, §12 |
@@ -58,10 +58,10 @@ Roles are proposed by **position**. Write the person's name in the last column.
 
 | Item | Proposal | Decision |
 |---|---|---|
-| Version control | `git init` locally, with a `.gitignore`; first commit of the current files. **Nothing is pushed** | |
-| Tracker | GitHub Issues in a **private** repo (fits framework 3.37/3.38). Creating the repo and pushing need a separate confirmation | |
-| JDK | Stay on **Java 21** (matches the pom, Quarkus and the framework). Install JDK 21 alongside JDK 25 and select it through Maven toolchains. Moving to 25 would need its own ADR | |
-| Maven | Add the **Maven Wrapper**, pinned to Maven 3.9.x | |
+| Version control | `git init` locally, with a `.gitignore`; first commit of the current files. **Nothing is pushed** | CONFIRMED (APR-0003): executed, baseline `ebbd708`; `legacy/` excluded per owner instruction |
+| Tracker | GitHub Issues in a **private** repo (fits framework 3.37/3.38). Creating the repo and pushing need a separate confirmation | CONFIRMED as the choice (APR-0003). Repo creation and push NOT done; needs a separate confirmation |
+| JDK | Stay on **Java 21** (matches the pom, Quarkus and the framework). Install JDK 21 alongside JDK 25 and select it through Maven toolchains. Moving to 25 would need its own ADR | CHANGED (APR-0003): **portable** Temurin 21.0.13+9 in `C:SERSSER.JDKS` INSTEAD OF WINGET (THE ADMIN PROMPT NEVER GOT THROUGH; OWNER CHOSE "PORTABLE"); TOOLCHAINS AS PROPOSED |
+| Maven | Add the **Maven Wrapper**, pinned to Maven 3.9.x | CONFIRMED (APR-0003): Maven Wrapper 3.3.4 pinned to Maven 3.9.16 with SHA-256; commit `c1cb900` |
 
 ### P5. Bootstrap order (resolves ISS-002)
 
@@ -172,7 +172,30 @@ P1 only needs names. P3 and P6 are recorded decisions with no work attached. P9 
 - Framework v2.93: 19 line-anchored edits applied (19 of 19); changelog row added; new sha256 `9b44e8bd4869b1909167a50b02bb8701fe2be3f7822b62b2ed2fb5e2351a46a6` pinned in `CLAUDE.md` and profile §0. Pre-edit copy kept in the session scratchpad (temporary).
 - Skills refresh: re-split found exactly 16 changed sections; the 16 reference files were updated; a checksum comparison shows **all 166 reference files match the v2.93 source**.
 - SKILL.md updates: `cas-ph-tax-bir-compliance` (description and 2 notes) and `cas-business-analysis` (1 line) now say 2550Q for VAT.
-- There's no source revision (no VCS, ISS-006), so this evidence can't yet be tied to a commit.
+- There's no source revision (no VCS, ISS-006), so this evidence can't yet be tied to a commit. *(Later: the v2.93 state was committed in baseline `ebbd708` under APR-0003.)*
+
+### APR-0003
+
+| Field | Value |
+|---|---|
+| approval_id | APR-0003 |
+| Approver name / role | Marlon Sayson, project owner and technical/architecture owner (P1) |
+| Items confirmed | P4: version control, tracker choice, Maven Wrapper. Owner instructions: "ignore legacy folder for now. just focus on P4" |
+| Items changed | P4 JDK method: winget → **portable** zip (owner reply "portable", after the system install's admin prompt never got through; ISS-010) |
+| Items deferred | GitHub repo creation and push (needs its own confirmation) |
+| Date and time (ISO 8601 with offset) | 2026-11-16 (chat messages) |
+| Conditions | Evidence E1 (chat). Nothing pushed or published |
+
+**Execution evidence (APR-0003), 2026-11-16. Level E2:** results are tied to commits.
+- `ebbd708`: baseline of 197 files. The pinned documents and all 166 reference files are stored byte-exact (`-text`). The stored blobs match the sha256 pins, and 0 of 166 references differ.
+- `c1cb900`: Maven Wrapper 3.3.4, only-script, pinned to Maven 3.9.16. Distribution SHA-512 verified at download, SHA-256 pinned in the properties. Also `maven-toolchains-plugin` 3.2.0 requiring JDK 21.
+- JDK: Temurin 21.0.13+9 zip, SHA-256 `a4dbaa05…04f9`, verified against the Adoptium API; `~/.m2/toolchains.xml` was written outside the repo.
+- Gate results at `c1cb900` (Maven on JDK 21):
+  - compile PASS: 4 files, release 21, toolchain JDK 21;
+  - `spotless:check` FAIL: 4 files unformatted, ISS-005;
+  - test NOT_RUN: no tests;
+  - JaCoCo check NOT_RUN: no execution data.
+- On default JDK 25, Spotless crashes with `NoSuchMethodError` (ISS-009).
 
 ## Sources (for P7 and G3)
 - Forvis Mazars, BIR RMC 68-2024 (revised Quarterly VAT Return 2550Q): https://forvismazars.com/ph/en/insights/tax-alerts/bir-rmc-68-2024

@@ -61,6 +61,8 @@ Give these in order:
 Scale it down for short answers, but never drop limitations or truthfulness.
 
 ## Project layout
+- **Build:** run `cd cas-desktop && JAVA_HOME="/c/Users/User/.jdks/jdk-21.0.13+9" ./mvnw <goals>`. Maven itself must run on JDK 21: Spotless crashes on the default JDK 25 (ISS-009). Gate commands and last results are in profile §7. Report a run with no tests as NOT_RUN, never PASS.
+- **Git:** a local repo on `main`, not pushed. `legacy/` is ignored (four separate repos; don't modify them). The pinned documents and skill references are stored byte-exact (`.gitattributes`).
 - `cas-desktop/`: JavaFX/FXML desktop client (Maven, package `com.cas`). This is early scaffolding, and it does not yet meet the cas-javafx-ui-reports and cas-testing-tdd rules (see the profile §12).
 - `.claude/skills/cas-*`: the 14 project skills. Each skill's `references/` folder holds verbatim source sections and must not be edited by hand. Fix the source document instead, then re-split it.
 - `docs/project-profile.md`: the COMMON_STANDARDS project profile (§1, §31.1).

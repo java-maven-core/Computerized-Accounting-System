@@ -47,9 +47,9 @@ This is the project profile required by COMMON_STANDARDS v1.1.0 §1 and §31.1. 
 | Accounting policies | Accounting policies memo, signed by the external CPA | Does not exist yet (5.12 #7, #10) |
 | Process standard for AI-assisted work | `COMMON_STANDARDS_VIBE_CODING_v1.1.0.txt` | Pinned in §0 |
 | Domain, stack and module design rules | `.claude/skills/cas-*` (framework v2.93) | Level 5 (APR-0001; conditional) |
-| Implementation | Source tree (`cas-desktop/`, future modules) | No version control initialised (§12) |
+| Implementation | Source tree (`cas-desktop/`, future modules) under git, branch `main` | Local repository only (not pushed). `legacy/` is excluded: four separate repositories |
 | Requirements, contracts, decisions | BRD/SRS (2.16), module contracts (3.32), ADRs (3.14) in `docs/adr/` | ADR-0001 (core bootstrap order) accepted; no BRD/SRS or contracts yet |
-| Verification | Build/test output with evidence records (§7) | No runnable build on this machine yet (§12) |
+| Verification | Build/test output with evidence records (§7) | Runnable via the Maven Wrapper since commit `c1cb900` |
 | Continuity | `docs/continuity/` (§10) | Defined by this profile |
 
 ---
@@ -65,8 +65,10 @@ Versions marked **pom** were read from `cas-desktop/pom.xml` on 2026-11-16. Vers
 | JUnit Jupiter / H2 | 5.10.2 / 2.2.224 | pom |
 | Surefire / JaCoCo / Spotless | 3.2.5 / 0.8.12 / 2.43.0 | pom |
 | Quarkus backend, PostgreSQL (production), MySQL (alternative), SQLite (offline terminals), Flyway, JasperReports, TestFX, AssertJ | UNKNOWN | framework (3.7, 3.15, 3.67, 3.30, 3.35); not in pom |
-| Local JDK | 25.0.1 (differs from target 21; record a decision) | observed |
-| Maven | not on PATH, and there is no `mvnw` | observed |
+| JDK used by the build | **Temurin 21.0.13+9**, portable at `C:SERSSER.JDKSJDK-21.0.13+9`, SELECTED VIA `~/.M2/TOOLCHAINS.XML` (P4) | OBSERVED, SHA-256 VERIFIED |
+| LOCAL DEFAULT JDK | 25.0.1 (UNCHANGED; STILL ON PATH) | OBSERVED |
+| Maven | **3.9.16** via the Maven Wrapper 3.3.4 (`cas-desktop/mvnw`, only-script, distribution SHA-256 pinned) | wrapper properties |
+| maven-toolchains-plugin | 3.2.0 | pom |
 
 ---
 
@@ -143,12 +145,21 @@ The minimum controls are those in §28. At Tier 4, AI-generated work needs quali
 
 | Gate | Checks | Command | Current status |
 |---|---|---|---|
-| QUICK CHECK | Format plus compile | `mvn -f cas-desktop/pom.xml spotless:check compile` | NOT_RUN: Maven unavailable |
-| WORK-ITEM GATE | Focused tests and acceptance criteria | `mvn -f cas-desktop/pom.xml test` | NOT_RUN: Maven unavailable; no `src/test` tree |
-| INTEGRATION GATE | Integration tests, coverage | `mvn -f cas-desktop/pom.xml verify` (JaCoCo) | NOT_RUN |
+Run every command from `cas-desktop/` with **Maven itself on JDK 21**. In Git Bash:
+`export JAVA_HOME="/c/Users/User/.jdks/jdk-21.0.13+9"`
+In PowerShell:
+`$env:JAVA_HOME="C:\Users\User\.jdks\jdk-21.0.13+9"`
+
+The toolchain already compiles and tests on 21, but Spotless runs inside Maven's own JVM and crashes on JDK 25 (ISS-009).
+
+| Gate | Checks | Command | Last result (rev `c1cb900`, 2026-11-16, Windows 11, Maven 3.9.16, JDK 21.0.13) |
+|---|---|---|---|
+| QUICK CHECK | Format plus compile | `./mvnw spotless:check compile` | **FAIL**: compile PASS (4 files, release 21, toolchain JDK 21); `spotless:check` FAIL, 4 starter files not formatted (ISS-005) |
+| WORK-ITEM GATE | Focused tests and acceptance criteria | `./mvnw test` | **NOT_RUN**: "No tests to run". Not a PASS (AI-CODE-004) |
+| INTEGRATION GATE | Integration tests, coverage | `./mvnw verify` | **NOT_RUN**: JaCoCo report and check skipped for lack of execution data. The pom's check is a 50% bundle-wide line minimum, which doesn't yet match NT-03 (80% on service packages); aligning it is P8 |
 | RELEASE GATE | §33 go/no-go plus the framework's rollout gate (3.89) | UNKNOWN: no pipeline yet | NOT_RUN |
 
-Each gate result is recorded in the evidence record (§10) with the revision, environment, command and output path. A gate can't pass until a Maven Wrapper (`mvnw`) is committed (cas-release-cicd, 3.11) and version control is initialised.
+Each gate result is recorded with the revision, environment, command and outcome. These results are E2: they're tied to commit `c1cb900`, but nobody has re-run them independently.
 
 ---
 
@@ -255,11 +266,13 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 | ISS-002 | Bootstrap order of EATM vs IAM is inconsistent across 3.57, 3.60 and 3.70 | Build order of the core components | **RESOLVED** by ADR-0001 (audit trail before access control). Framework 3.70 text still shows the old order; follow-up erratum pending |
 | ISS-003 | Cross-reference errors in the source: 4.4→3.15 #6 (should be #2); release sections→3.10 (should be 3.9); 3.37/3.38→3.27 #6 (should be #7); 2.15→6.5 #3 (should be #8); 3.90→3.80 #2 (should be 3.80 #6 / 3.83 #7) | Misleading citations | **RESOLVED** in v2.93. Actual locations turned out to be 3.86/3.87 (not 3.87/3.89) and also 2.10 and 2.15 for 6.5 #8, plus 2.15 cutover→1.16 / 6.5 #6. 2.9's "6.5 #3" was correct and was kept |
 | ISS-004 | Module documentation pack counted as both 10 and 11 artifacts (3.41/3.42); typos "audit-trial" (3.58) and "BurP" (3.19) | Minor | **RESOLVED** in v2.93 |
-| ISS-005 | `cas-desktop` gaps: hard-coded FXML labels (3.29), a 260-line controller (3.6), no AssertJ/TestFX, no `src/test` | Doesn't meet the UI and testing rules | OPEN |
-| ISS-006 | No version control; Maven and `mvnw` absent; local JDK 25 vs target 21 | No gate can run; there's no source revision for evidence | BLOCKER for every gate |
+| ISS-005 | `cas-desktop` gaps: hard-coded FXML labels (3.29), a 260-line controller (3.6), no AssertJ/TestFX, no `src/test`; **all 4 Java files fail `spotless:check`**; the JaCoCo check (50% bundle) doesn't match NT-03 | Doesn't meet the UI, testing and format rules; the QUICK CHECK fails | OPEN: fix in P8 |
+| ISS-006 | No version control; Maven and `mvnw` absent; local JDK 25 vs target 21 | No gate could run | **RESOLVED** by P4 (APR-0003): git at `ebbd708`/`c1cb900`, Maven Wrapper 3.9.16, Temurin JDK 21 via toolchains |
+| ISS-009 | Spotless 2.43.0 / google-java-format 1.19.2 crashes (`NoSuchMethodError` in `javac` internals) when Maven runs on JDK 25. Toolchains don't cover plugins that run in Maven's JVM | A developer on default JDK 25 gets a misleading crash instead of a format result | OPEN: workaround is `JAVA_HOME`=JDK 21 (§7). Proposed fix: Maven Enforcer `requireJavaVersion [21,22)` for a clear failure (3.92), or upgrade google-java-format through a dependency decision |
+| ISS-010 | A Temurin MSI install was started with winget, then abandoned at its admin prompt. A leftover `consent.exe` / `msiexec` may still be waiting | None if dismissed. Answering "Yes" would also install JDK 21 system-wide | OPEN: owner to dismiss the prompt ("No") |
 | ISS-007 | Python absent, so the skill-creator evals and description optimisation can't run | The skills' triggering is unverified (E0) | OPEN |
 | ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | OPEN |
-| DEC-PENDING | §5 names still missing: DPO, finance head, external CPA, release authority (management), module process owners; escalation path; tracker choice; JDK version (P4); Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 CONFIRMED (APR-0002). P4, P8, P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |
+| DEC-PENDING | §5 names still missing: DPO, finance head, external CPA, release authority (management), module process owners; escalation path; GitHub repo creation and push; Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 (APR-0002); P4 (APR-0003, executed). P8 and P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |
 | GAP-G1…G12 | Architecture conflict with `JavaFX Project Structure Template.md`; DB-sequence numbering not gap-free; invoice/OR rules possibly outdated (RA 11976 / RR 7-2024, unverified); legal/tax profile; legacy migration; hosting/retention; no work items; unenforced rules; non-reproducible skill build; 13 skills unreviewed; no conformance suite; budget | Several block phase-1 design | PENDING OWNER: see PROP-0001 Part B |
 
 ---

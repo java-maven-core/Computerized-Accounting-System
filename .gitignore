@@ -1,0 +1,39 @@
+# --- Legacy code: separate repositories with their own history (PROP-0001 P4 / APR-0003) ---
+legacy/
+
+# --- Build output ---
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# --- Maven Wrapper: keep the scripts and properties, never a downloaded distribution ---
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/dists/
+
+# --- IDE / editor ---
+.idea/
+*.iml
+.vscode/
+nbproject/
+nbactions.xml
+.settings/
+.project
+.classpath
+
+# --- OS ---
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Secrets and local environment (COMMON_STANDARDS §12: no credentials in source) ---
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+
+# --- Personal Claude Code settings (project skills in .claude/skills/ ARE committed) ---
+.claude/settings.local.json

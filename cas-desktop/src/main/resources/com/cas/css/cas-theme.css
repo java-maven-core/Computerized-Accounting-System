@@ -1,0 +1,50 @@
+/* ============================================================
+   Computerized Accounting System — JavaFX theme starter
+   Loaded by FXML: stylesheets="@../css/cas-theme.css"
+   Base theme (AtlantaFX) is set in CasApp.java; this file adds
+   accounting-specific styling on top of it.
+   ============================================================ */
+
+/* Header form band */
+.entry-header {
+    -fx-background-color: #f6f8fa;
+    -fx-border-color: #d0d7de;
+    -fx-border-width: 0 0 1 0;
+}
+
+/* Right-aligned monospace amounts — standard for financial grids */
+.amount-column {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-font-family: "Consolas", "monospace";
+}
+
+/* Totals row */
+.totals-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #57606a;
+}
+
+.amount-total {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.05em;
+    -fx-font-family: "Consolas", "monospace";
+}
+
+/* Balance indicator next to totals */
+.balanced {
+    -fx-text-fill: #1a7f37;
+    -fx-font-weight: bold;
+}
+
+.unbalanced {
+    -fx-text-fill: #cf222e;
+    -fx-font-weight: bold;
+}
+
+/* Bottom status bar */
+.status-bar {
+    -fx-background-color: #f6f8fa;
+    -fx-border-color: #d0d7de;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 12 6 12;
+}

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+  Journal Entry screen (starter layout).
+  Conventions: fx:id prefixes btn/txt/lbl/tbl/col/cmb/dp; handlers named handle<Action>.
+-->
+<BorderPane fx:id="rootPane"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cas.controller.JournalEntryController"
+            stylesheets="@../css/cas-theme.css">
+
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="_File">
+                    <MenuItem text="_New Journal Entry" onAction="#handleClear"/>
+                    <MenuItem text="_Post" onAction="#handlePost"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="E_xit" onAction="#handleExit"/>
+                </Menu>
+                <Menu text="_Reports">
+                    <MenuItem text="Trial _Balance"/>
+                </Menu>
+                <Menu text="_Help"/>
+            </MenuBar>
+
+            <!-- Entry header: who/when/what reference -->
+            <GridPane fx:id="headerGrid" hgap="10" vgap="8" styleClass="entry-header">
+                <padding>
+                    <Insets top="12" right="16" bottom="12" left="16"/>
+                </padding>
+
+                <Label text="Entry No.:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtEntryNo" editable="false" prefWidth="160"
+                           promptText="JE-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Date:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="dpDate" prefWidth="160"
+                            GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Reference:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtReference" prefWidth="300" maxWidth="Infinity" GridPane.hgrow="ALWAYS"
+                           promptText="INV / OR / Check no." GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Memo:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <TextField fx:id="txtMemo" prefWidth="300" maxWidth="Infinity" GridPane.hgrow="ALWAYS"
+                           promptText="Description of transaction" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="8" right="16" bottom="8" left="16"/>
+            </padding>
+
+            <!-- Posted lines: debits on the left, credits on the right -->
+            <TableView fx:id="tblLines" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colAccountCode" text="Account Code" prefWidth="120"/>
+                    <TableColumn fx:id="colAccountName" text="Account Name" prefWidth="280"/>
+                    <TableColumn fx:id="colDescription" text="Description" prefWidth="320"/>
+                    <TableColumn fx:id="colDebit" text="Debit" prefWidth="140" styleClass="amount-column"/>
+                    <TableColumn fx:id="colCredit" text="Credit" prefWidth="140" styleClass="amount-column"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <placeholder>
+                    <Label text="No lines yet. Add at least two lines below."/>
+                </placeholder>
+            </TableView>
+
+            <!-- Line entry row -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <ComboBox fx:id="cmbAccount" prefWidth="320" promptText="Select account"/>
+                <TextField fx:id="txtDescription" promptText="Line description"
+                           maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtDebit" prefWidth="120" promptText="Debit"/>
+                <TextField fx:id="txtCredit" prefWidth="120" promptText="Credit"/>
+                <Button fx:id="btnAddLine" text="Add Line" onAction="#handleAddLine" defaultButton="true"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox>
+            <padding>
+                <Insets top="8" right="16" bottom="10" left="16"/>
+            </padding>
+
+            <!-- Totals and posting actions -->
+            <HBox spacing="24" alignment="CENTER_RIGHT">
+                <Label text="Total Debit:" styleClass="totals-label"/>
+                <Label fx:id="lblTotalDebit" text="₱ 0.00" styleClass="amount-total"/>
+                <Label text="Total Credit:" styleClass="totals-label"/>
+                <Label fx:id="lblTotalCredit" text="₱ 0.00" styleClass="amount-total"/>
+                <Label fx:id="lblBalanceStatus" text=""/>
+                <Button fx:id="btnPost" text="Post Entry" onAction="#handlePost"/>
+                <Button fx:id="btnClear" text="Clear" onAction="#handleClear" cancelButton="true"/>
+            </HBox>
+
+            <HBox styleClass="status-bar">
+                <Label fx:id="lblStatus" text="Ready."/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>

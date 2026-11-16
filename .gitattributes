@@ -1,0 +1,23 @@
+# Normalise text files to LF in the repository; check out with the platform default.
+* text=auto
+
+# Shell scripts must stay LF so they run on Linux CI (mvnw)
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Windows scripts stay CRLF
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+# Pinned, hash-verified documents: store byte-exact, with no line-ending conversion,
+# so their sha256 pins (CLAUDE.md, profile §0) and the verbatim reference checksums hold on every OS.
+COMMON_STANDARDS_VIBE_CODING_v1.1.0.txt                    -text
+Skills?for?Developing?a?Computerized?Accounting?System.md  -text
+.claude/skills/*/references/*.md                            -text
+
+# Binary files
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.jar  binary
+*.pdf  binary

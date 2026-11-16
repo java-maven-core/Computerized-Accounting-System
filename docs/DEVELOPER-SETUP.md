@@ -275,7 +275,7 @@ cd cas-desktop
 | GitHub CLI | When the GitHub repo exists | `winget install --id GitHub.cli -e` | per <https://github.com/cli/cli/blob/trunk/docs/install_linux.md> |
 | Docker | Staging and deployment (3.12) | Docker Desktop | Docker Engine per <https://docs.docker.com/engine/install/ubuntu/> |
 | Claude Code (optional) | Any time | see <https://docs.claude.com/en/docs/claude-code/setup> | same |
-| Python 3.12 (optional) | Only to test the project's Claude skills | `winget install --id Python.Python.3.12 -e` | `sudo apt install -y python3` |
+| Python 3.12 (optional) | Only to test the project's Claude skills | `winget install --id Python.Python.3.12 -e`, then `python -m pip install --user pyyaml`, and set `$env:PYTHONUTF8 = "1"` before running the skill tools (see section 5) | `sudo apt install -y python3 python3-yaml` |
 
 ---
 
@@ -289,6 +289,8 @@ cd cas-desktop
 | `toolchains.xml` error **"only whitespace content allowed before start tag"** | The file was saved with a UTF-8 BOM (e.g. `Set-Content -Encoding utf8` on PowerShell 5.1) | Recreate it with the section 2.3 command, which writes no BOM |
 | Ubuntu: **`./mvnw: Permission denied`** | Executable bit missing on the wrapper script | Fixed in the repo; on an older copy run `chmod +x mvnw` |
 | winget: **"Another installation is already in progress" (1618)** | An earlier installer is still waiting at its admin prompt | Answer that prompt ("No"), then rerun the install in an admin PowerShell |
+| Skill tools (Python): **`UnicodeDecodeError: 'charmap' codec can't decode byte …`** | On Windows, Python reads files as cp1252 by default, but the skill files are UTF-8 | Set `$env:PYTHONUTF8 = "1"` in that PowerShell session first. Ubuntu already defaults to UTF-8 |
+| Skill tools (Python): **`ModuleNotFoundError: No module named 'yaml'`** | PyYAML not installed | `python -m pip install --user pyyaml` |
 | Admin prompt never appears | It opened behind other windows, or the installer was started from a non-interactive shell | Run the install yourself in an **admin PowerShell** (section 2.2) |
 
 ---

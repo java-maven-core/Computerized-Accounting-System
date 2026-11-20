@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **PROPOSED**: target structure; nothing has moved yet. The architecture it rests on is decided (ADR-0002); the map itself still awaits owner approval |
+| Status | **ACCEPTED** (APR-0006, owner, 2026-11-20): this is the target structure. Nothing has moved yet; migrating `cas-desktop/` is a separate, planned change (ISS-012) |
 | Approved shape | Owner, Marlon Sayson, 2026-11-16: modules are developed one by one and **plugged in after development**; each module folder is split into **`<module>-contract` / `<module>-server` / `<module>-client`** |
 | Architecture | **Resolved:** G1 = option A, desktop clients + central Quarkus server (**ADR-0002**, accepted 2026-11-20). The `-server` parts and `apps/cas-server-app` stand as mapped. Option C (per-branch database) is documented as a non-adopted alternative in **ADR-0003** |
 | Sources | Framework v2.93: 3.22, 3.26 #7, 3.28, 3.39 #4, 3.49, 3.53, 3.68, 3.69–3.72; ADR-0001 |

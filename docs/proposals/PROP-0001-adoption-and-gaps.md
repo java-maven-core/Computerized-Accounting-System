@@ -242,6 +242,18 @@ P1 only needs names. P3 and P6 are recorded decisions with no work attached. P9 
 - `REPO-MAP.md`: G1 dependency marked resolved.
 - **Unchanged:** G2 (numbering method) and G6 (hosting and retention) are still open.
 
+### APR-0006: the repository map
+
+| Field | Value |
+|---|---|
+| approval_id | APR-0006 |
+| Approver name / role | Marlon Sayson, project owner and technical/architecture owner (P1) |
+| Items confirmed | `REPO-MAP.md` as the target repository structure: `platform/` shared core, `modules/<m>/` split into `-contract` / `-server` / `-client`, plugging in through `apps/`, the plug pack and the module lifecycle |
+| Date and time (ISO 8601 with offset) | 2026-11-20 (chat message "confirm REPO-MAP.md") |
+| Conditions | Evidence E1 (chat). Approval covers the **map**, not the move: migrating `cas-desktop/` (ISS-012) is a separate change to be planned and confirmed. Illustrative sketches in the map (manifest fields, `ModulePlug` shape) still need their own ADRs (3.69 #9) |
+
+**Execution:** `REPO-MAP.md` status set to ACCEPTED; ISS-011 resolved in the profile; `CLAUDE.md` updated. No code moved.
+
 ## Sources (for P7 and G3)
 - Forvis Mazars, BIR RMC 68-2024 (revised Quarterly VAT Return 2550Q): https://forvismazars.com/ph/en/insights/tax-alerts/bir-rmc-68-2024
 - KPMG PH, *Road to perfection* (2550M/2550Q): https://kpmg.com/ph/en/home/insights/2023/06/road-to-perfection.html

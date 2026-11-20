@@ -2,16 +2,18 @@
 
 This tests whether each project skill's **description** makes Claude use it for the right requests, and stay away from requests that belong to a sibling skill. It's measurement only: no skill description was changed. It belongs to PROP-0001 P9 and ISS-007.
 
-## Results (2026-11-16, model `claude-opus-5-5`, 3 runs per prompt)
+## Results (2026-11-16 to 2026-11-20, model `claude-opus-5-5`, 3 runs per prompt)
+
+Only **valid** runs count. Runs that errored (`to/err > 0`, from usage-limit hits) are excluded, and their prompts were re-run.
 
 | Skill | Should trigger (10) | Near-misses avoided (10) | Total | Status |
 |---|---|---|---|---|
 | `cas-posting-engine-accounting` | 10/10, all 3/3 | 10/10 | **20/20** | VALID |
 | `cas-ph-tax-bir-compliance` | 10/10, all 3/3 | 9/10 | **19/20** | VALID, but the log was truncated: which near-miss failed is unknown |
-| `cas-javafx-ui-reports` | — | — | — | **NOT_RUN**: the first attempt was invalid (usage limit), and the re-run was stopped by low system memory |
-| `cas-audit-trail-iam` | — | — | — | **NOT_RUN**: stopped by low memory before it started |
-| `cas-database-data` | — | — | — | **NOT_RUN**: same |
-| `cas-testing-tdd` | — | — | — | **NOT_RUN**: same |
+| `cas-javafx-ui-reports` | 10/10, all 3/3 | 10/10 (3 from the first run + 7 re-run) | **20/20** | VALID (combined from two runs) |
+| `cas-audit-trail-iam` | 10/10, all 3/3 | 10/10 | **20/20** | VALID |
+| `cas-database-data` | 10/10, all 3/3 | 4/4 valid; **6 NOT_RUN** (errored, then the re-run was stopped by low memory) | **14/14 valid** | PARTIAL |
+| `cas-testing-tdd` | — | — | — | **NOT_RUN**: first attempt errored (usage limit); the re-run was stopped by low memory before it started |
 
 **Routing:** the misses that went elsewhere went to the correct sibling skill. For example:
 - release prompts went to `cas-release-cicd`;
@@ -48,7 +50,16 @@ This tests whether each project skill's **description** makes Claude use it for 
 - The prompts were written by Claude and may reflect its own view of where the skill boundaries are.
 - `run-all.ps1` contains the session-scratchpad paths it ran from. Adjust them before reuse.
 
+## What's still missing
+- `cas-database-data`: 6 near-misses (GitHub Actions migrate, JRXML trial balance, offline price conflict, posting-service tests, SQL injection, chart-of-accounts explanation). Run `run-batch.ps1` with `evals-cas-database-data-rerun` built from the errored prompts.
+- `cas-testing-tdd`: all 20 prompts.
+- The other 8 skills haven't been evaluated.
+
 ## Before re-running
-- Close other heavy applications. On 2026-11-16 the machine had only 0.6 GB free out of 7.8 GB when the run was stopped.
-- Use `--num-workers 2` or `3` instead of 5.
-- Run one skill at a time.
+- **Memory:** Claude Code stopped the background batch twice for low memory. On 2026-11-16 there was 0.6 GB free out of 7.8 GB; on 2026-11-20, 0.8 GB free even at idle.
+  - Close other heavy applications (browsers, WSL: `wsl --shutdown`).
+  - Use **2 workers**.
+  - Run one skill at a time.
+  - Or start Claude Code with `CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1` if the run should not be stopped.
+- **Usage limit:** the limit was hit three times, roughly every 100–150 runs. `run-batch.ps1` stops at the first skill with errored runs, so nothing is wasted.
+- **Leftover processes:** the process-tree kill fix worked. No orphaned `claude` sessions after the 2026-11-20 runs.

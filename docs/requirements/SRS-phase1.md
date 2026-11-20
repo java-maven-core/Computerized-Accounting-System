@@ -56,7 +56,7 @@ System requirements, framework 2.16. Every requirement traces to a business need
 | REQ-NFR-003 | Performance budgets | Performance | NT-05 | **NOT YET BASELINED**: set from first measurements (§16) |
 | REQ-NFR-004 | Pool sizes and timeouts | Reliability | NT-04 | **NOT YET BASELINED** |
 | REQ-NFR-005 | POS selling continues during a server outage, with no numbering gaps on sync | Availability, offline | ADR-0002; 3.79 | Brownout tests (phase 2, POS) |
-| REQ-NFR-006 | Books and audit records retrievable for 10 years | Compliance | 5.7 (verify primary text) | Restore drill; **method depends on G6** |
+| REQ-NFR-006 | Books and audit records retrievable for the retention period in `docs/registers/data-classification.md` §4 (5-year floor; 10-year policy proposed), stored with off-site backups in the Philippines, exportable in a non-proprietary format | Compliance | RA 11976 Sec. 33; RR 9-2009 | Restore drill; **method depends on G6** |
 | REQ-NFR-007 | Personal data handled per its classification | Security, privacy | RA 10173; `docs/registers/data-classification.md` | Review + tests per control |
 | REQ-NFR-008 | Security verification at OWASP ASVS level chosen in 3.91 | Security | 3.91 | Security lints + pentest before accreditation |
 | REQ-NFR-009 | Dates and money shown in en-PH format, Asia/Manila time zone | Usability | cas-javafx-ui-reports | UI tests |

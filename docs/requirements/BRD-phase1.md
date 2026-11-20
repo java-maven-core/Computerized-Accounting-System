@@ -32,7 +32,7 @@ Stand up the **core books**: a trustworthy general ledger with its controls, on 
 | BN-07 | A closed period can't be changed except by entries in a later period | A reliable close for the CPA and auditors (1.17) |
 | BN-08 | Management and the CPA can see a trial balance for any period | The basis of statements and the close (1.17) |
 | BN-09 | Business-line modules can be added later without rebuilding the core | The seven lines arrive in phase 2 onward (3.22; `REPO-MAP.md`) |
-| BN-10 | Records stay retrievable for 10 years | BIR retention (5.7, RMO 22-2015; to be verified against the primary text) |
+| BN-10 | Records stay retrievable for the retention period: statutory floor **5 years** for books (NIRC Sec. 235 as amended by RA 11976), proposed policy 10 years + legal hold | `docs/registers/data-classification.md` §4. (Framework 5.7's "10 years" predates RA 11976: ISS-015) |
 | BN-11 | Employee and customer personal data is protected | Data Privacy Act, RA 10173 (5.6) |
 
 ## 4. Success measures

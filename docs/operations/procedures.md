@@ -38,7 +38,8 @@ Migration, retry and replay, backup, recovery, release and emergency procedures 
 ## 3. Backup
 
 **Decided rules:**
-- Books and accounting records must stay retrievable for **10 years** (5.7; verify against RMO 22-2015).
+- Books and accounting records stay retrievable for the period in `docs/registers/data-classification.md` §4. The statutory floor is **5 years** (RA 11976 Sec. 33), and the proposed policy is 10 years plus a legal hold.
+- Records and **off-site backups stay in the Philippines** (RR 9-2009).
 - Backups are only trusted once a **restore has been tested**.
 - Backups of RESTRICTED data are encrypted (`docs/registers/data-classification.md`).
 

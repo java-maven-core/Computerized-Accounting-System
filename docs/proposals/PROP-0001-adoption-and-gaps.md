@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Proposal ID | PROP-0001 |
-| Status | **PARTIALLY DECIDED**: P1–P3 CONFIRMED 2026-11-16 (APR-0001; P1 role holders confirmed by position; project-owner roles named Marlon Sayson; **other names pending**). P5–P7 CONFIRMED 2026-11-16 (APR-0002) and **executed** (ADR-0001, profile §11, framework v2.93). P4 CONFIRMED with one change (APR-0003) and **executed** (commits `ebbd708`, `c1cb900`); JDK amended to system-wide (APR-0004). P8, P9 and G1–G12 PENDING |
+| Status | **PARTIALLY DECIDED**: P1–P3 CONFIRMED 2026-11-16 (APR-0001; P1 role holders confirmed by position; project-owner roles named Marlon Sayson; **other names pending**). P5–P7 CONFIRMED 2026-11-16 (APR-0002) and **executed** (ADR-0001, profile §11, framework v2.93). P4 CONFIRMED with one change (APR-0003) and **executed** (commits `ebbd708`, `c1cb900`); JDK amended to system-wide (APR-0004). P8, P9 and G2–G12 PENDING. G1 CONFIRMED as option A (APR-0005, ADR-0002); option C recorded in ADR-0003 |
 | Proposed by | Claude Code (claude-opus-5-5), 2026-11-16 |
 | Decision owner | Project owner (P1 proposes you) |
 | Governs | `docs/project-profile.md` §0, §5, §11, §12 |
@@ -108,7 +108,7 @@ Roles are proposed by **position**. Write the person's name in the last column.
 
 | ID | Gap | Proposal | Decision |
 |---|---|---|---|
-| G1 | **Basic architecture undecided, and the documents conflict.** `JavaFX Project Structure Template.md` designs a standalone desktop app with JDBC talking straight to the database (`repository/`). The framework designs desktop clients calling a **central Quarkus server**, with SQLite offline copies on terminals (3.7, 3.18, 3.67). This affects security, offline sync, deployment and per-branch BIR approval | Adopt **client → Quarkus server**; branch PCs never hold database passwords. Record as **ADR-0002** and revise the template | |
+| G1 | **Basic architecture undecided, and the documents conflict.** `JavaFX Project Structure Template.md` designs a standalone desktop app with JDBC talking straight to the database (`repository/`). The framework designs desktop clients calling a **central Quarkus server**, with SQLite offline copies on terminals (3.7, 3.18, 3.67). This affects security, offline sync, deployment and per-branch BIR approval | Adopt **client → Quarkus server**; branch PCs never hold database passwords. Record as **ADR-0002** and revise the template | **CONFIRMED (APR-0005, 2026-11-20): option A** → ADR-0002. Template corrected. Option C documented as a non-adopted alternative in ADR-0003 (owner request) |
 | G2 | **The template breaks the BIR no-gap requirement.** Its §7 step 5 says "generate the next entry number from the database sequence". PostgreSQL sequences skip numbers on rollback. Its file tree also shows a `src/test` and `PostingServiceTest.java` that don't exist. The template isn't in the profile's authority map | Fix step 5 to use the **locked counter row** (3.63); mark the test tree as *planned*; add the template to the authority map, **ranked below the skills** | |
 | G3 | **The invoice/receipt rules may be out of date.** Claude's understanding, **not yet verified**: under RA 11976 and RR 7-2024, the **invoice replaced the official receipt** as the main document from April 2024. The framework repeatedly says "invoice/OR numbering". Section 5.15 also flags its own accreditation details as unverified (RR 10-2006 lineage, local BIR-office procedure, machine classes), and RR 17-2008 needs re-checking | A **Tier 4 regulatory research work item** verifies both against current BIR issuances **before** any document or numbering design. Run it together with P7 | |
 
@@ -223,6 +223,24 @@ P1 only needs names. P3 and P6 are recorded decisions with no work attached. P9 
 - Portable JDK: no remaining references (toolchains, settings, pom, user PATH: 0). Deleted `C:\Users\User\.jdks\`, then re-ran `clean compile` → **PASS** on the system JDK.
 - **Not achieved:** the leftover admin prompt (`consent.exe` PID 21296) is still alive (ISS-010 stays OPEN).
 - **Correction:** commit `e713062` had garbled text in profile §3 and P4's JDK row: a `\U` sequence in a Perl replacement upper-cased the rest of each line. Both are fixed in this change, and a scan of all repo documents found no other occurrence.
+
+### APR-0005: G1, the system architecture
+
+| Field | Value |
+|---|---|
+| approval_id | APR-0005 |
+| Approver name / role | Marlon Sayson, project owner and technical/architecture owner (P1) |
+| Items confirmed | **G1 = option A**: desktop clients + central Quarkus server; offline POS terminals on SQLite with an outbox |
+| Additional instruction | "create another for C": option C (per-branch database + consolidation) is recorded in full as a **documented, non-adopted alternative** (ADR-0003, status PROPOSED) |
+| Date and time (ISO 8601 with offset) | 2026-11-20 (chat message "confirm A. however, create another for C") |
+| Conditions | Evidence E1 (chat). Adopting C later needs a new ADR superseding ADR-0002 |
+
+**Execution:**
+- ADR-0002 written (ACCEPTED).
+- ADR-0003 written (PROPOSED alternative).
+- `JavaFX Project Structure Template.md` corrected: the client holds screens only; services, repositories, migrations and DB drivers are server-side. Its numbering step now points to G2 instead of "database sequence".
+- `REPO-MAP.md`: G1 dependency marked resolved.
+- **Unchanged:** G2 (numbering method) and G6 (hosting and retention) are still open.
 
 ## Sources (for P7 and G3)
 - Forvis Mazars, BIR RMC 68-2024 (revised Quarterly VAT Return 2550Q): https://forvismazars.com/ph/en/insights/tax-alerts/bir-rmc-68-2024

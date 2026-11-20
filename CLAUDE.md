@@ -67,4 +67,5 @@ Scale it down for short answers, but never drop limitations or truthfulness.
 - `.claude/skills/cas-*`: the 14 project skills. Each skill's `references/` folder holds verbatim source sections and must not be edited by hand. Fix the source document instead, then re-split it.
 - `docs/project-profile.md`: the COMMON_STANDARDS project profile (§1, §31.1).
 - `docs/DEVELOPER-SETUP.md`: tools, why they're needed, and Windows/Ubuntu install steps. Update it in the same PR as any toolchain change.
+- **Architecture (ADR-0002, accepted):** desktop clients + central Quarkus server. Clients hold screens only: no SQL, no DB credentials, no business rules. Offline POS terminals use a SQLite outbox. ADR-0003 (per-branch DB) is a documented alternative, not the build target.
 - `REPO-MAP.md`: target structure (PROPOSED). Shared core in `platform/`, modules in `modules/<m>/` split into contract/server/client, plugged in via `apps/`.

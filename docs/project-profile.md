@@ -48,7 +48,7 @@ This is the project profile required by COMMON_STANDARDS v1.1.0 §1 and §31.1. 
 | Process standard for AI-assisted work | `COMMON_STANDARDS_VIBE_CODING_v1.1.0.txt` | Pinned in §0 |
 | Domain, stack and module design rules | `.claude/skills/cas-*` (framework v2.93) | Level 5 (APR-0001; conditional) |
 | Implementation | Source tree (`cas-desktop/`, future modules) under git, branch `main` | Local repository only (not pushed). `legacy/` is excluded: four separate repositories |
-| Requirements, contracts, decisions | BRD/SRS (2.16), module contracts (3.32), ADRs (3.14) in `docs/adr/` | ADR-0001 (core bootstrap order) accepted; no BRD/SRS or contracts yet |
+| Requirements, contracts, decisions | BRD/SRS (2.16), module contracts (3.32), ADRs (3.14) in `docs/adr/` | ADR-0001 (core bootstrap order) and ADR-0002 (client + server architecture) accepted; ADR-0003 (per-branch DB) a documented alternative; no BRD/SRS or contracts yet |
 | Verification | Build/test output with evidence records (§7) | Runnable via the Maven Wrapper since commit `c1cb900` |
 | Continuity | `docs/continuity/` (§10) | Defined by this profile |
 
@@ -272,11 +272,12 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 Usage limits and low system memory (7.8 GB machine) interrupted the runs repeatedly. Details and the patched Windows-safe eval script are in `docs/evidence/skill-trigger-evals/` |
 | ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | OPEN |
 | DEC-PENDING | §5 names still missing: DPO, finance head, external CPA, release authority (management), module process owners; escalation path; GitHub repo creation and push; Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 (APR-0002); P4 (APR-0003, executed). P8 and P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |
-| ISS-011 | Target repo structure: `REPO-MAP.md` written (2026-11-16). Shared core under `platform/`; one folder per module under `modules/`, each split into `-contract` / `-server` / `-client` (owner decision); modules plugged into `apps/` after their DoD | Governs where every future file goes (3.28) | **PROPOSED**: awaiting G1 (client + server) and owner approval of the map as a whole |
+| ISS-011 | Target repo structure: `REPO-MAP.md` written (2026-11-16). Shared core under `platform/`; one folder per module under `modules/`, each split into `-contract` / `-server` / `-client` (owner decision); modules plugged into `apps/` after their DoD | Governs where every future file goes (3.28) | **PROPOSED**: G1 resolved (ADR-0002, option A); awaiting owner approval of the map as a whole |
 | ISS-012 | `cas-desktop/` doesn't follow `REPO-MAP.md` yet (single app, `com.cas.model` / `.controller` / `.view`) | Code drifts further from the map with every change made in the old layout | OPEN: migrate as a separate mapped change once the map is approved (3.28 #5). P8 is on hold |
 | ISS-013 | `JournalEntryView.fxml` uses `<GridPane>` (line 44) but has no `<?import javafx.scene.layout.GridPane?>`. FXMLLoader rejects unknown element types | The Journal Entry screen most likely fails to load, so `javafx:run` would fail at startup. **NOT VERIFIED**: the app has never been launched | OPEN: one-line fix; belongs with the starter-code work (P8, on hold) or the cas-desktop migration (ISS-012) |
 | ISS-014 | `cas-desktop/mvnw` was committed without its executable bit (mode 100644), so `./mvnw` fails on Linux/CI | Ubuntu developers and Linux CI couldn't build | **RESOLVED** 2026-11-16: `git update-index --chmod=+x` (mode 100755) |
-| GAP-G1…G12 | Architecture conflict with `JavaFX Project Structure Template.md`; DB-sequence numbering not gap-free; invoice/OR rules possibly outdated (RA 11976 / RR 7-2024, unverified); legal/tax profile; legacy migration; hosting/retention; no work items; unenforced rules; non-reproducible skill build; 13 skills unreviewed; no conformance suite; budget | Several block phase-1 design | PENDING OWNER: see PROP-0001 Part B |
+| GAP-G1 | Architecture conflict between the template and the framework | Shapes every module and the deployment | **RESOLVED** 2026-11-20 (APR-0005): option A, desktop clients + central Quarkus server (**ADR-0002**); template corrected. Option C kept as a documented, non-adopted alternative (**ADR-0003**) |
+| GAP-G2…G12 | DB-sequence numbering not gap-free; invoice/OR rules possibly outdated (RA 11976 / RR 7-2024, unverified); legal/tax profile; legacy migration; hosting/retention; no work items; unenforced rules; non-reproducible skill build; 13 skills unreviewed; no conformance suite; budget | Several block phase-1 design | PENDING OWNER: see PROP-0001 Part B |
 
 ---
 

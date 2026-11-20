@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Status | **PROPOSED**: target structure; nothing has moved yet |
+| Status | **PROPOSED**: target structure; nothing has moved yet. The architecture it rests on is decided (ADR-0002); the map itself still awaits owner approval |
 | Approved shape | Owner, Marlon Sayson, 2026-11-16: modules are developed one by one and **plugged in after development**; each module folder is split into **`<module>-contract` / `<module>-server` / `<module>-client`** |
-| Depends on | **G1** (PROP-0001), still undecided: client + Quarkus server vs. a standalone desktop app. This map assumes **client + server**. If G1 picks standalone, each module drops its `-server` part and keeps the same shape |
+| Architecture | **Resolved:** G1 = option A, desktop clients + central Quarkus server (**ADR-0002**, accepted 2026-11-20). The `-server` parts and `apps/cas-server-app` stand as mapped. Option C (per-branch database) is documented as a non-adopted alternative in **ADR-0003** |
 | Sources | Framework v2.93: 3.22, 3.26 #7, 3.28, 3.39 #4, 3.49, 3.53, 3.68, 3.69–3.72; ADR-0001 |
 
 This file answers "where does X go?" (3.28 #1).

@@ -254,6 +254,17 @@ P1 only needs names. P3 and P6 are recorded decisions with no work attached. P9 
 
 **Execution:** `REPO-MAP.md` status set to ACCEPTED; ISS-011 resolved in the profile; `CLAUDE.md` updated. No code moved.
 
+### APR-0007: data classification, structure only
+
+| Field | Value |
+|---|---|
+| approval_id | APR-0007 |
+| Approver name / role | Marlon Sayson, project owner (P1) |
+| Items confirmed | `docs/registers/data-classification.md` v0.2 §1.1–§1.3, §2, §3: tiers, combination rules, field tags, RESTRICTED and PROHIBITED lists, handling rules |
+| Not covered | §4 retention and §1.4 integrity/availability ratings (Tier 4: external CPA); DPO and data-owner sign-off |
+| Date and time (ISO 8601 with offset) | 2026-11-20 (answer to the approval question: "Owner approval, §1–3 only") |
+| Conditions | Evidence E1 (chat). Conditional on DPO and data-owner sign-off once named (profile §5, §29). Basis: research report `reports/PH CAS data classification standards.md` |
+
 ## Sources (for P7 and G3)
 - Forvis Mazars, BIR RMC 68-2024 (revised Quarterly VAT Return 2550Q): https://forvismazars.com/ph/en/insights/tax-alerts/bir-rmc-68-2024
 - KPMG PH, *Road to perfection* (2550M/2550Q): https://kpmg.com/ph/en/home/insights/2023/06/road-to-perfection.html

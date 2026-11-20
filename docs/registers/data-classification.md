@@ -4,7 +4,7 @@ How each kind of data in the CAS is classified and handled (COMMON_STANDARDS §1
 
 | Field | Value |
 |---|---|
-| Version / status | **0.2, DRAFT: revised from research, NOT APPROVED** (2026-11-20) |
+| Version / status | **0.2. §1–§3: OWNER-APPROVED, CONDITIONAL** (APR-0007, 2026-11-20), pending DPO and data-owner sign-off. **§4 retention and the §1.4 I/A ratings: PROPOSED** (Tier 4, need the CPA) |
 | What changed from 0.1 | Rebuilt from the research report `reports/PH CAS data classification standards.md` (notes in `research_notes/PH CAS data classification standards/`). The main changes: integrity and availability ratings; field-level personal-data tags; a PROHIBITED category; a 5-year statutory floor for books (not 10); Philippine-located storage; superseded NPC circulars replaced |
 | Approvers required | **DPO**: PENDING, not named. **Data owner** (finance head): PENDING, not named. **Project owner**: Marlon Sayson. **External CPA** for the retention periods and anything touching BIR-registered records (Tier 4): PENDING, not engaged. AI review isn't approval (§29) |
 | Legal caveat | Statute text for RA 10173 Sec. 3, RA 11976 Sec. 33 and RR 9-2009 was read from legal databases (LawPhil, Lawyerly). Most circulars and the RRs after 2023 were read only through summaries. Every item still unverified is listed in §7 and must be closed before it drives a Tier 4 control |
@@ -198,8 +198,12 @@ Integrity HIGH maps to controls, not secrecy:
 | The I/A ratings in §1.4 | PROPOSAL, Tier 4 | Data owner, CPA |
 
 ## 8. Approval record
-**None yet.** Recording one needs:
-- a named DPO and data owner;
-- the external CPA for §4 and the Tier 4 rows of §1.4.
 
-The project owner may record an approval within the project owner's own authority, for example of the scheme's structure (§1–§3). It would be marked **conditional on DPO and data-owner sign-off**.
+| Approval | Scope | Status |
+|---|---|---|
+| **APR-0007**: Marlon Sayson, project owner, 2026-11-20 (chat answer "Owner approval, §1–3 only") | §1.1–§1.3 (tiers, combination rules, field tags), §2 (RESTRICTED and PROHIBITED lists), §3 (handling rules) of version 0.2 | **APPROVED, CONDITIONAL**: becomes final only when the named DPO and data owner sign. Any change they ask for re-opens the approval |
+| DPO | Whole document | PENDING: not named |
+| Data owner (finance head) | Whole document | PENDING: not named |
+| External CPA | §4 retention; §1.4 I/A ratings (Tier 4) | PENDING: not engaged. §4 and §1.4 stay **PROPOSED** and must not be built as final |
+
+Building against §1–§3 is allowed now (e.g. data-dictionary tags, PROHIBITED checks), but no control may be described as DPO-approved until the DPO signs.

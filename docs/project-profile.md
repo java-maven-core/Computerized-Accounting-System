@@ -266,8 +266,8 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 | ISS-010 | The first winget attempt (12:00 PM) left an admin prompt "Eclipse Foundation, Inc. is requesting your permission" (`consent.exe`, PID 21296). It blocked the second install with MSI error 1618 | Answering **"Yes"** on it could re-run the old default-feature install, which adds Temurin to the system PATH, against the owner's "PATH stays JDK 25" decision | **OPEN**: the prompt is still alive after the successful system install (checked 2026-11-16). Owner to click **"No"**, or run `Stop-Process -Id 21296 -Force` in an admin PowerShell |
 | ISS-007 | Python absent, so the skill-creator evals and description optimisation can't run | The skills' triggering is unverified (E0) | **PARTLY RESOLVED** 2026-11-16: the owner installed Python 3.12.10, and PyYAML 6.0.3 was added (user scope). The skill-creator's `quick_validate` passes **all 14 skills** (run with `PYTHONUTF8=1`; without it, Windows' cp1252 default misreads UTF-8 files). Trigger evals (P9, owner-requested, measurement only, 2026-11-16 to 2026-11-20):
 - **20/20:** posting engine, JavaFX UI, audit/IAM, database.
-- **19/20:** tax/BIR.
-- **Testing:** NOT_RUN.
+- **19/20:** tax/BIR and testing. For testing, the miss is a debatable UAT prompt.
+- The other 8 skills haven't been evaluated.
 
 Usage limits and low system memory (7.8 GB machine) interrupted the runs repeatedly. Details and the patched Windows-safe eval script are in `docs/evidence/skill-trigger-evals/` |
 | ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | OPEN |

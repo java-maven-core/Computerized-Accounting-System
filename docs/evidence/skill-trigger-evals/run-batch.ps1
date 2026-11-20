@@ -9,7 +9,7 @@ $env:PYTHONPATH = $W
 $jobs = @(
   
   
-  @{ skill = 'cas-database-data';     set = 'evals-cas-database-data-rerun.json';    tag = 'cas-database-data-rerun' }
+  @{ skill = 'cas-testing-tdd';       set = 'evals-cas-testing-tdd.json';            tag = 'cas-testing-tdd' }
 )
 foreach ($j in $jobs) {
     $t = Get-Date

@@ -33,7 +33,7 @@ Read `CLAUDE.md` and `REPO-MAP.md` next.
 | GitHub CLI | Later | Pull requests and issues, once the GitHub repo exists (PROP-0001 P4) | latest |
 | Docker | Later | Staging and deployment (3.12) | — |
 | Claude Code | Optional | AI pair-programming; the repo includes `CLAUDE.md` and project skills | latest |
-| Python 3.12 | Optional | Only for testing the Claude skills (PROP-0001 P9, deferred) | 3.12 |
+| Python 3.12 | Optional | Only for testing the Claude skills (PROP-0001 P9; trigger evals in `docs/evidence/skill-trigger-evals/`) | 3.12 |
 
 You need about **2 GB** free disk space. On Windows, some installs need **administrator** rights; on Ubuntu, `sudo`.
 
@@ -265,6 +265,18 @@ cd cas-desktop
 - This hasn't been verified yet, and it will most likely **fail to load the screen**. `JournalEntryView.fxml` uses `GridPane` without importing it (ISS-013).
 - On Ubuntu under WSL, GUI apps need Windows 11's WSLg. On a server without a desktop, JavaFX windows can't open.
 
+### 3.1 The server side (not built yet)
+Under **ADR-0002** the CAS is desktop clients plus a **central Quarkus server**. The server owns the business rules, posting, numbering, permissions and audit, and it's the only component that talks to PostgreSQL. Its code doesn't exist yet:
+- The first server code arrives with the **walking skeleton** (WI-0010 in `docs/continuity/work-items.md`), in `platform/cas-core-server` and `apps/cas-server-app` (`REPO-MAP.md`).
+- **There is nothing to build or run on the server side today.** Don't install Quarkus tooling for it yet.
+- When the walking skeleton lands, this section gains:
+  - the server build and run commands (expected to be the same Maven Wrapper, run from the repo root);
+  - the local database setup;
+  - how to point a desktop client at a local server.
+
+  Those steps will be written from what is actually run then, not predicted now.
+- The Quarkus version will be fixed by the stack compatibility matrix (3.92). Until then the profile records it as UNKNOWN (`docs/project-profile.md` §3).
+
 ---
 
 ## 4. Later-phase tools (install when the project reaches them)
@@ -291,6 +303,7 @@ cd cas-desktop
 | winget: **"Another installation is already in progress" (1618)** | An earlier installer is still waiting at its admin prompt | Answer that prompt ("No"), then rerun the install in an admin PowerShell |
 | Skill tools (Python): **`UnicodeDecodeError: 'charmap' codec can't decode byte …`** | On Windows, Python reads files as cp1252 by default, but the skill files are UTF-8 | Set `$env:PYTHONUTF8 = "1"` in that PowerShell session first. Ubuntu already defaults to UTF-8 |
 | Skill tools (Python): **`ModuleNotFoundError: No module named 'yaml'`** | PyYAML not installed | `python -m pip install --user pyyaml` |
+| Windows: typing `python` (often in **Git Bash**) prints **"Python was not found; run without arguments to install from the Microsoft Store"** | Windows' "App execution alias" for `python` shadows the real install, or the shell's PATH lacks Python (seen 2026-11-20 in Git Bash) | Use the launcher: `py -3.12 …`, or the full path `"$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"` (PowerShell) / `"/c/Users/<you>/AppData/Local/Programs/Python/Python312/python.exe"` (Git Bash). Optionally turn off the `python.exe` alias under Settings → Apps → Advanced app settings → App execution aliases |
 | Admin prompt never appears | It opened behind other windows, or the installer was started from a non-interactive shell | Run the install yourself in an **admin PowerShell** (section 2.2) |
 
 ---

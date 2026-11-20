@@ -68,4 +68,5 @@ Scale it down for short answers, but never drop limitations or truthfulness.
 - `docs/project-profile.md`: the COMMON_STANDARDS project profile (§1, §31.1).
 - `docs/DEVELOPER-SETUP.md`: tools, why they're needed, and Windows/Ubuntu install steps. Update it in the same PR as any toolchain change.
 - **Architecture (ADR-0002, accepted):** desktop clients + central Quarkus server. Clients hold screens only: no SQL, no DB credentials, no business rules. Offline POS terminals use a SQLite outbox. ADR-0003 (per-branch DB) is a documented alternative, not the build target.
+- **Project records:** work items in `docs/continuity/work-items.md`; requirements in `docs/requirements/`; risk, deviation and data-classification registers in `docs/registers/`; operating procedures in `docs/operations/`; conformance fixtures in `docs/conformance/`. All drafts except where a record says approved.
 - `REPO-MAP.md`: target structure (ACCEPTED, APR-0006). New files go where the map says. Shared core in `platform/`, modules in `modules/<m>/` split into contract/server/client, plugged in via `apps/`.

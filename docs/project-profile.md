@@ -2,7 +2,12 @@
 
 This is the project profile required by COMMON_STANDARDS v1.1.0 §1 and §31.1. It maps the CAS skills framework (v2.93, delivered as the `.claude/skills/cas-*` skills) onto the baseline as this project's **application/software extension** (§19, §36).
 
-> **Status: ADOPTED-CONDITIONAL** (APR-0001, 2026-11-16; see `docs/proposals/PROP-0001-adoption-and-gaps.md`). The project owner confirmed P1–P3: role holders by position, conditional adoption, and phase-1 scope. **Conditions:** Tier 4 work is BLOCKED until the external CPA is named, and **role holders' names are still pending**. Items P4–P9 and G1–G12 are still undecided. Under §29, Claude does not fill in names or approvals.
+> **Status: ADOPTED-CONDITIONAL** (APR-0001, 2026-11-16; see `docs/proposals/PROP-0001-adoption-and-gaps.md`). The project owner confirmed P1–P3: role holders by position, conditional adoption, and phase-1 scope. **Conditions:** Tier 4 work is BLOCKED until the external CPA is named, and **role holders' names are still pending**. Under §29, Claude does not fill in names or approvals.
+>
+> **Decision state (2026-11-20):**
+> - **Decided:** P1–P7 (APR-0001…0004); G1 (APR-0005: ADR-0002, client + server); the repo map (APR-0006).
+> - **Open:** P8 (on hold); P9 (partly done through the trigger evals); G2–G12.
+> - The full list with dates is in `docs/proposals/PROP-0001-adoption-and-gaps.md`.
 
 ---
 
@@ -48,7 +53,7 @@ This is the project profile required by COMMON_STANDARDS v1.1.0 §1 and §31.1. 
 | Process standard for AI-assisted work | `COMMON_STANDARDS_VIBE_CODING_v1.1.0.txt` | Pinned in §0 |
 | Domain, stack and module design rules | `.claude/skills/cas-*` (framework v2.93) | Level 5 (APR-0001; conditional) |
 | Implementation | Source tree (`cas-desktop/`, future modules) under git, branch `main` | Local repository only (not pushed). `legacy/` is excluded: four separate repositories |
-| Requirements, contracts, decisions | BRD/SRS (2.16), module contracts (3.32), ADRs (3.14) in `docs/adr/` | ADR-0001 (core bootstrap order) and ADR-0002 (client + server architecture) accepted; ADR-0003 (per-branch DB) a documented alternative; no BRD/SRS or contracts yet |
+| Requirements, contracts, decisions | BRD/SRS (2.16), module contracts (3.32), ADRs (3.14) in `docs/adr/` | ADR-0001 (core bootstrap order) and ADR-0002 (client + server architecture) accepted; ADR-0003 (per-branch DB) a documented alternative; phase-1 BRD/SRS **drafted** (`docs/requirements/`, WI-0002, unsigned); no module contracts yet |
 | Verification | Build/test output with evidence records (§7) | Runnable via the Maven Wrapper since commit `c1cb900` |
 | Continuity | `docs/continuity/` (§10) | Defined by this profile |
 
@@ -225,13 +230,17 @@ There is no prior system, so this defines a minimal one (§4.1). The framework's
 |---|---|
 | Checkpoint (current), append-only | `docs/continuity/checkpoints.jsonl`. One JSON record per line, and the last line is current. `parent_checkpoint_id` links the chain |
 | Session history | the same file (append-only) |
-| Work items | UNKNOWN until the issue tracker is chosen; meanwhile `docs/continuity/work-items.md` |
+| Work items | `docs/continuity/work-items.md`, until the issue tracker (GitHub Issues, PROP-0001 P4) exists |
+| Requirements | `docs/requirements/BRD-phase1.md` (business needs) and `docs/requirements/SRS-phase1.md` (`REQ-` IDs) (2.16) |
 | Decisions/ADRs | `docs/adr/` (3.14) |
 | Risk register | `docs/registers/risk-register.md` (2.15) |
 | Exceptions/deviations | `docs/registers/deviation-register.md` (2.3 / 3.43, with §30 fields) |
+| Data classification | `docs/registers/data-classification.md` (§1 item 5, §12, §13) |
+| Operating procedures | `docs/operations/procedures.md` (§24: migration, retry/replay, backup, recovery, release) |
+| Conformance suite | `docs/conformance/` (§22) |
 | Evidence | `docs/evidence/` (reports referenced by `evidence_refs`) |
 
-Records must not contain secrets, tokens or unnecessary personal data (§34.2). Only `checkpoints.jsonl` exists so far. The other paths are created when their first record is needed.
+Records must not contain secrets, tokens or unnecessary personal data (§34.2). All the paths above exist since 2026-11-20 (WI-0002). The records in them are drafts unless their own status line says otherwise.
 
 ---
 
@@ -270,14 +279,14 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 - The other 8 skills haven't been evaluated.
 
 Usage limits and low system memory (7.8 GB machine) interrupted the runs repeatedly. Details and the patched Windows-safe eval script are in `docs/evidence/skill-trigger-evals/` |
-| ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | OPEN |
+| ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | **PARTLY ADDRESSED** 2026-11-20 (WI-0002): 14 fixtures + 1 negative control drafted in `docs/conformance/`; no evaluator, so still NOT_RUN |
 | DEC-PENDING | §5 names still missing: DPO, finance head, external CPA, release authority (management), module process owners; escalation path; GitHub repo creation and push; Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 (APR-0002); P4 (APR-0003, executed). P8 and P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |
 | ISS-011 | Target repo structure: `REPO-MAP.md` written (2026-11-16). Shared core under `platform/`; one folder per module under `modules/`, each split into `-contract` / `-server` / `-client` (owner decision); modules plugged into `apps/` after their DoD | Governs where every future file goes (3.28) | **RESOLVED** 2026-11-20 (APR-0006): map approved by the owner. G1 already resolved (ADR-0002, option A) |
 | ISS-012 | `cas-desktop/` doesn't follow `REPO-MAP.md` yet (single app, `com.cas.model` / `.controller` / `.view`) | Code drifts further from the map with every change made in the old layout | OPEN: map approved (APR-0006); the migration is a separate mapped change still to be planned and confirmed (3.28 #5). P8 is on hold |
 | ISS-013 | `JournalEntryView.fxml` uses `<GridPane>` (line 44) but has no `<?import javafx.scene.layout.GridPane?>`. FXMLLoader rejects unknown element types | The Journal Entry screen most likely fails to load, so `javafx:run` would fail at startup. **NOT VERIFIED**: the app has never been launched | OPEN: one-line fix; belongs with the starter-code work (P8, on hold) or the cas-desktop migration (ISS-012) |
 | ISS-014 | `cas-desktop/mvnw` was committed without its executable bit (mode 100644), so `./mvnw` fails on Linux/CI | Ubuntu developers and Linux CI couldn't build | **RESOLVED** 2026-11-16: `git update-index --chmod=+x` (mode 100755) |
 | GAP-G1 | Architecture conflict between the template and the framework | Shapes every module and the deployment | **RESOLVED** 2026-11-20 (APR-0005): option A, desktop clients + central Quarkus server (**ADR-0002**); template corrected. Option C kept as a documented, non-adopted alternative (**ADR-0003**) |
-| GAP-G2…G12 | DB-sequence numbering not gap-free; invoice/OR rules possibly outdated (RA 11976 / RR 7-2024, unverified); legal/tax profile; legacy migration; hosting/retention; no work items; unenforced rules; non-reproducible skill build; 13 skills unreviewed; no conformance suite; budget | Several block phase-1 design | PENDING OWNER: see PROP-0001 Part B |
+| GAP-G2…G12 | DB-sequence numbering not gap-free; invoice/OR rules possibly outdated (RA 11976 / RR 7-2024, unverified); legal/tax profile; legacy migration; hosting/retention; no work items; unenforced rules; non-reproducible skill build; 13 skills unreviewed; no conformance suite; budget | Several block phase-1 design | PENDING OWNER: see PROP-0001 Part B. **G7** (work items, requirements) and **G11** (conformance fixtures) drafted under WI-0002, awaiting owner confirmation |
 
 ---
 

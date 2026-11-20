@@ -58,8 +58,9 @@ cas-desktop/
 | Event handlers | `handle<Action>` | `handleAddLine()`, `handlePost()` |
 | Money fields | `BigDecimal` only (never `double`/`float`) | `ObjectProperty<BigDecimal>` |
 | View models (later) | `<Purpose>ViewModel` | `JournalEntryViewModel` |
-| Services | `<Domain>Service` | `PostingService`, `VatService` |
-| Repositories | `<Entity>Repository` | `JournalEntryRepository` |
+| Services (**server only**, ADR-0002) | `<Domain>Service` | `PostingService`, `VatService` |
+| Repositories (**server only**, ADR-0002) | `<Entity>Repository` | `JournalEntryRepository` |
+| API clients (client side) | `<Domain>Api` | `JournalEntryApi` *(illustrative; fixed by the module contract, 3.32)* |
 
 ---
 
@@ -112,23 +113,25 @@ cas-desktop/
 
 **Prerequisites (one-time setup per machine):**
 
-1. **JDK 21 (LTS)** — install and set `JAVA_HOME`; verify: `java -version`
-2. **Maven** — install and verify: `mvn -version` (or use the Maven Wrapper `./mvnw` once committed)
-3. **IDE** — IntelliJ IDEA (Community) or VS Code with Java extensions; open the project via its `pom.xml`
-4. **Scene Builder** — install Gluon Scene Builder and set it as the FXML editor in the IDE
+The full, tested setup is in **`docs/DEVELOPER-SETUP.md`**, which takes precedence over this summary.
+
+1. **JDK 21 (LTS)**: point `JAVA_HOME` at JDK 21 and verify with `./mvnw -v`, which must report Java 21. `java -version` may show another JDK on PATH (on the reference machine it shows 25 by design), so it isn't the check.
+2. **Maven**: no separate install. The Maven Wrapper (`./mvnw`, `.\mvnw.cmd` in PowerShell) is committed and downloads the pinned Maven 3.9.16.
+3. **IDE**: IntelliJ IDEA (Community) or VS Code with Java extensions; open the project via its `pom.xml`.
+4. **Scene Builder**: install Gluon Scene Builder and set it as the FXML editor in the IDE.
 
 ```bash
 cd cas-desktop
-mvn clean javafx:run        # run the app
-mvn clean package           # build the JAR
-mvn spotless:apply          # auto-format all sources (google-java-format / Google Java Style)
-mvn verify                  # format check + tests + JaCoCo coverage report (target/site/jacoco)
+./mvnw clean javafx:run     # run the app (see ISS-013: the starter screen may fail to load)
+./mvnw clean package        # build the JAR
+./mvnw spotless:apply       # auto-format all sources (google-java-format / Google Java Style)
+./mvnw verify               # format check + tests + JaCoCo coverage report (target/site/jacoco)
 ```
 
-For distribution, produce a native installer with a bundled JRE:
+For distribution, produce a native installer with a bundled JRE. This step is **not yet tested** on this project; installer signing and packaging are owned by cas-release-cicd (3.87).
 
 ```bash
-mvn clean javafx:jlink      # modular runtime image
+./mvnw clean javafx:jlink   # modular runtime image
 jpackage --name CAS --type msi --input target --main-jar cas-desktop-1.0.0-SNAPSHOT.jar
 ```
 

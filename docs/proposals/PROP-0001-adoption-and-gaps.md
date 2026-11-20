@@ -124,11 +124,11 @@ Roles are proposed by **position**. Write the person's name in the last column.
 
 | ID | Gap | Proposal | Decision |
 |---|---|---|---|
-| G7 | **No requirements or work items.** No BRD/SRS and no phase-1 work-item list with acceptance criteria. Standard §1 and §7 require these before substantial implementation | Claude drafts phase-1 work items (from P3) with `REQ-` IDs and acceptance criteria | |
+| G7 | **No requirements or work items.** No BRD/SRS and no phase-1 work-item list with acceptance criteria. Standard §1 and §7 require these before substantial implementation | Claude drafts phase-1 work items (from P3) with `REQ-` IDs and acceptance criteria | **DRAFTED** 2026-11-20 (WI-0002): `docs/continuity/work-items.md`, `docs/requirements/BRD-phase1.md`, `SRS-phase1.md`. Awaiting owner confirmation |
 | G8 | **`CLAUDE.md` rules aren't enforced automatically** | Add Claude Code hooks that (a) block edits to `.claude/skills/*/references/` and the two pinned source documents, and (b) remind Claude to append a checkpoint at session end. CI checks follow P4 | |
 | G9 | **The skills can't be rebuilt reliably.** The section-split script and section-to-skill mapping exist only in a temporary folder that a reboot can wipe. P7 depends on them | Save **`tools/skills/`** in the project: split script, `mapping.txt`, checksum check | |
 | G10 | **Only 1 of 14 skills independently reviewed.** The other 13 haven't been checked by anyone but their authoring agent. Some examples use made-up class names without an "illustrative" label, so Claude could treat them as rules | Review pass over the 13: label every example *illustrative*; check the rules against their source sections | |
-| G11 | **No conformance suite (§22)** | Start with about 10 fixtures: fake completion, missing approval, stale evidence, unknown tax rate, and other high-risk cases | |
+| G11 | **No conformance suite (§22)** | Start with about 10 fixtures: fake completion, missing approval, stale evidence, unknown tax rate, and other high-risk cases | **DRAFTED** 2026-11-20 (WI-0002): 14 fixtures + negative control in `docs/conformance/`; evaluator not built |
 | G12 | **Proposals that cost money.** P1 assumes paying for the external CPA, the pre-accreditation pentest, and a private GitHub repo | List them in the profile as **pending budget decisions** for management | |
 
 ---

@@ -265,9 +265,8 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 | ISS-009 | Spotless 2.43.0 / google-java-format 1.19.2 crashes (`NoSuchMethodError` in `javac` internals) when Maven runs on JDK 25. Toolchains don't cover plugins that run in Maven's JVM | A developer whose Maven runs on JDK 25 gets a misleading crash instead of a format result | **MITIGATED** (APR-0004): user `JAVA_HOME` = system JDK 21 makes Maven run on 21 by default. Still open for CI and other machines, and for anyone overriding `JAVA_HOME`. Proposed permanent fix: Maven Enforcer `requireJavaVersion [21,22)` for a clear failure (3.92), or upgrade google-java-format through a dependency decision |
 | ISS-010 | The first winget attempt (12:00 PM) left an admin prompt "Eclipse Foundation, Inc. is requesting your permission" (`consent.exe`, PID 21296). It blocked the second install with MSI error 1618 | Answering **"Yes"** on it could re-run the old default-feature install, which adds Temurin to the system PATH, against the owner's "PATH stays JDK 25" decision | **OPEN**: the prompt is still alive after the successful system install (checked 2026-11-16). Owner to click **"No"**, or run `Stop-Process -Id 21296 -Force` in an admin PowerShell |
 | ISS-007 | Python absent, so the skill-creator evals and description optimisation can't run | The skills' triggering is unverified (E0) | **PARTLY RESOLVED** 2026-11-16: the owner installed Python 3.12.10, and PyYAML 6.0.3 was added (user scope). The skill-creator's `quick_validate` passes **all 14 skills** (run with `PYTHONUTF8=1`; without it, Windows' cp1252 default misreads UTF-8 files). Trigger evals (P9, owner-requested, measurement only, 2026-11-16 to 2026-11-20):
-- **20/20:** posting engine, JavaFX UI, audit/IAM.
+- **20/20:** posting engine, JavaFX UI, audit/IAM, database.
 - **19/20:** tax/BIR.
-- **Database:** 14/14 valid (6 near-misses NOT_RUN).
 - **Testing:** NOT_RUN.
 
 Usage limits and low system memory (7.8 GB machine) interrupted the runs repeatedly. Details and the patched Windows-safe eval script are in `docs/evidence/skill-trigger-evals/` |

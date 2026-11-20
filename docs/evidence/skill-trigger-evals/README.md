@@ -12,7 +12,7 @@ Only **valid** runs count. Runs that errored (`to/err > 0`, from usage-limit hit
 | `cas-ph-tax-bir-compliance` | 10/10, all 3/3 | 9/10 | **19/20** | VALID, but the log was truncated: which near-miss failed is unknown |
 | `cas-javafx-ui-reports` | 10/10, all 3/3 | 10/10 (3 from the first run + 7 re-run) | **20/20** | VALID (combined from two runs) |
 | `cas-audit-trail-iam` | 10/10, all 3/3 | 10/10 | **20/20** | VALID |
-| `cas-database-data` | 10/10, all 3/3 | 4/4 valid; **6 NOT_RUN** (errored, then the re-run was stopped by low memory) | **14/14 valid** | PARTIAL |
+| `cas-database-data` | 10/10, all 3/3 | 10/10 (4 from the first run + 7 re-run on 2026-11-20 in the foreground, 0 errors; one prompt appears in both) | **20/20** | VALID (combined from two runs) |
 | `cas-testing-tdd` | — | — | — | **NOT_RUN**: first attempt errored (usage limit); the re-run was stopped by low memory before it started |
 
 **Routing:** the misses that went elsewhere went to the correct sibling skill. For example:
@@ -51,8 +51,7 @@ Only **valid** runs count. Runs that errored (`to/err > 0`, from usage-limit hit
 - `run-all.ps1` contains the session-scratchpad paths it ran from. Adjust them before reuse.
 
 ## What's still missing
-- `cas-database-data`: 6 near-misses (GitHub Actions migrate, JRXML trial balance, offline price conflict, posting-service tests, SQL injection, chart-of-accounts explanation). Run `run-batch.ps1` with `evals-cas-database-data-rerun` built from the errored prompts.
-- `cas-testing-tdd`: all 20 prompts.
+- `cas-testing-tdd`: all 20 prompts. **Tip:** run it in the foreground. Claude Code's low-memory stop only applies to background jobs while the session is idle; the 2026-11-20 database re-run completed this way.
 - The other 8 skills haven't been evaluated.
 
 ## Before re-running

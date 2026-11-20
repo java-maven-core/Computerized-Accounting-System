@@ -4,7 +4,7 @@ This is the work-item register (COMMON_STANDARDS §7, §31.1). It serves until t
 
 | Field | Value |
 |---|---|
-| Status of this register | **DRAFT** (WI-0002, 2026-11-20). WI-0001 and WI-0002 record work already done. **WI-0003 onward are PROPOSED.** Their scope and acceptance criteria are Claude's draft and become the approved work-item map only when the owner confirms them (§7: "work from a stable, approved work-item map") |
+| Status of this register | WI-0001 and WI-0002 record work already done. **WI-0003 to WI-0019 are the approved work-item map** (APR-0008, project owner, 2026-11-20): their scope, dependencies, order and acceptance criteria are confirmed. Approving the map doesn't approve Tier 4 content (rates, the chart of accounts, posting rules, the SoD matrix, numbering): those still need the external CPA or the named approvers inside each item, and stay BLOCKED until then |
 | Sources | Phase-1 scope (PROP-0001 P3, APR-0001); ADR-0001 (core build order); ADR-0002 (client + server); `REPO-MAP.md` (APR-0006); requirements in `docs/requirements/SRS-phase1.md` |
 | Status dimensions | Kept separate (§5): **lifecycle** (NOT_STARTED, READY, IN_PROGRESS, BLOCKED, DONE, DEFERRED, CANCELLED) and **approval** (NOT_REQUIRED, PENDING, APPROVED, REJECTED) are different fields. DONE needs current evidence for every acceptance criterion (§23) |
 | Risk tiers | From `docs/project-profile.md` §6. Tier 4 items are **BLOCKED** until the external CPA is named (APR-0001 condition) |
@@ -15,17 +15,17 @@ This is the work-item register (COMMON_STANDARDS §7, §31.1). It serves until t
 |---|---|---|---|---|---|
 | WI-0001 | Governance foundation: adopt the standards, record the decisions | 1 | — | IN_PROGRESS | partly APPROVED (APR-0001…0006) |
 | WI-0002 | Close documentation gaps, groups A and B | 1 | WI-0001 | IN_PROGRESS | PENDING (owner review of the drafts) |
-| WI-0003 | Move `cas-desktop/` into the `REPO-MAP.md` layout (ISS-012) | 2 | WI-0001 | NOT_STARTED | PENDING (plan to be confirmed) |
-| WI-0010 | Walking skeleton: client → server → database, end to end | 3 | WI-0003, G6 for hosting only | NOT_STARTED | PENDING |
-| WI-0011 | Audit-trail writer (EATM core) | 3 | WI-0010 | NOT_STARTED | PENDING |
-| WI-0012 | Access control (IAM permission engine) | 4 (permission model, SoD) | WI-0011 | BLOCKED (CPA, role names) | PENDING |
-| WI-0013 | Effective-dated rule tables | 3 (mechanism); 4 (any rate content) | WI-0011 | NOT_STARTED | PENDING |
-| WI-0014 | Chart of accounts | 4 | WI-0012, WI-0013 | BLOCKED (CPA; G4 legal/tax profile) | PENDING |
-| WI-0015 | Document numbering service | 4 | WI-0011 | BLOCKED (G2; CPA) | PENDING |
-| WI-0016 | Journal entry and posting engine | 4 | WI-0012, WI-0014, WI-0015 | BLOCKED (CPA) | PENDING |
-| WI-0017 | Accounting periods: open → soft-closed → locked | 4 | WI-0016 | BLOCKED (CPA) | PENDING |
-| WI-0018 | Trial balance | 3 | WI-0016 | NOT_STARTED | PENDING |
-| WI-0019 | Module loader (plug contract) | 3 | WI-0011, WI-0012, plug-contract ADR | NOT_STARTED | PENDING |
+| WI-0003 | Move `cas-desktop/` into the `REPO-MAP.md` layout (ISS-012) | 2 | WI-0001 | READY | APPROVED (APR-0008); the detailed migration plan is confirmed before files move |
+| WI-0010 | Walking skeleton: client → server → database, end to end | 3 | WI-0003, G6 for hosting only | NOT_STARTED | APPROVED (APR-0008) |
+| WI-0011 | Audit-trail writer (EATM core) | 3 | WI-0010 | NOT_STARTED | APPROVED (APR-0008) |
+| WI-0012 | Access control (IAM permission engine) | 4 (permission model, SoD) | WI-0011 | BLOCKED (CPA, role names) | APPROVED (APR-0008) |
+| WI-0013 | Effective-dated rule tables | 3 (mechanism); 4 (any rate content) | WI-0011 | NOT_STARTED | APPROVED (APR-0008) |
+| WI-0014 | Chart of accounts | 4 | WI-0012, WI-0013 | BLOCKED (CPA; G4 legal/tax profile) | APPROVED (APR-0008) |
+| WI-0015 | Document numbering service | 4 | WI-0011 | BLOCKED (G2; CPA) | APPROVED (APR-0008) |
+| WI-0016 | Journal entry and posting engine | 4 | WI-0012, WI-0014, WI-0015 | BLOCKED (CPA) | APPROVED (APR-0008) |
+| WI-0017 | Accounting periods: open → soft-closed → locked | 4 | WI-0016 | BLOCKED (CPA) | APPROVED (APR-0008) |
+| WI-0018 | Trial balance | 3 | WI-0016 | NOT_STARTED | APPROVED (APR-0008) |
+| WI-0019 | Module loader (plug contract) | 3 | WI-0011, WI-0012, plug-contract ADR | NOT_STARTED | APPROVED (APR-0008) |
 
 The ordering follows ADR-0001: skeleton → audit trail → access control → GL/journal → module loader. Rule tables, numbering and periods sit inside the GL step.
 
@@ -64,8 +64,8 @@ The ordering follows ADR-0001: skeleton → audit trail → access control → G
 | Scope in | Moving files (IDE refactor, 3.28 #5), the multi-module Maven build, fixing ISS-013 (GridPane import) and formatting the moved files (ISS-005), so the QUICK CHECK passes |
 | Scope out | Any server code (WI-0010); new screens |
 | Owner / approver | Developer / project owner |
-| Acceptance criteria (proposed) | 1. `./mvnw spotless:check compile` PASS from the repo root. 2. `javafx:run` shows the Journal Entry screen (observed, with a screenshot as evidence). 3. No file left in the old layout. 4. `DEVELOPER-SETUP.md` and `CLAUDE.md` build lines updated in the same change |
-| Blockers | Owner confirmation of the migration plan |
+| Acceptance criteria | 1. `./mvnw spotless:check compile` PASS from the repo root. 2. `javafx:run` shows the Journal Entry screen (observed, with a screenshot as evidence). 3. No file left in the old layout. 4. `DEVELOPER-SETUP.md` and `CLAUDE.md` build lines updated in the same change |
+| Blockers | None for starting. Before any file moves, Claude presents the step-by-step migration plan for the owner's confirmation (3.28 #5) |
 
 ## WI-0010: Walking skeleton
 
@@ -74,7 +74,7 @@ The ordering follows ADR-0001: skeleton → audit trail → access control → G
 | Outcome | The thinnest end-to-end path through the approved architecture: a desktop client calls the Quarkus server, which reads from and writes to the database through Flyway-managed schema (3.40 increment zero) |
 | Requirements | REQ-SKL-001…004 |
 | Scope out | Business features; production hosting (G6) |
-| Acceptance criteria (proposed) | 1. Server health endpoint answers over the API. 2. The client shows a server-provided value. 3. The client holds no SQL and no DB credentials (checked by a structure test). 4. One Flyway migration applies on an empty H2 database in a test. 5. The QUICK CHECK and WORK-ITEM gates PASS with real tests |
+| Acceptance criteria | 1. Server health endpoint answers over the API. 2. The client shows a server-provided value. 3. The client holds no SQL and no DB credentials (checked by a structure test). 4. One Flyway migration applies on an empty H2 database in a test. 5. The QUICK CHECK and WORK-ITEM gates PASS with real tests |
 | Blockers | Stack versions (Quarkus, PostgreSQL) to be fixed in the compatibility matrix (3.92) as part of this item |
 
 ## WI-0011: Audit-trail writer
@@ -83,7 +83,7 @@ The ordering follows ADR-0001: skeleton → audit trail → access control → G
 |---|---|
 | Outcome | `AuditEventWriter`, the only path for writing audit events, with an append-only audit store (3.55–3.57) |
 | Requirements | REQ-AUD-001…004 |
-| Acceptance criteria (proposed) | 1. Append-only: UPDATE and DELETE on the audit table are refused (test). 2. Every event carries actor, time, correlation ID and event type from a register. 3. A raw insert outside the writer fails a structure check. 4. JaCoCo ≥ 80% on the service package (NT-03) |
+| Acceptance criteria | 1. Append-only: UPDATE and DELETE on the audit table are refused (test). 2. Every event carries actor, time, correlation ID and event type from a register. 3. A raw insert outside the writer fails a structure check. 4. JaCoCo ≥ 80% on the service package (NT-03) |
 
 ## WI-0012: Access control
 
@@ -91,7 +91,7 @@ The ordering follows ADR-0001: skeleton → audit trail → access control → G
 |---|---|
 | Outcome | The permission engine, the only authorization check, enforced on the server (3.59–3.61) |
 | Requirements | REQ-IAM-001…004 |
-| Acceptance criteria (proposed) | 1. Every server endpoint denies by default without a granted permission (test). 2. Permission changes write audit events through WI-0011. 3. SoD conflicts from the matrix are refused. 4. The SoD matrix and role model are approved by the named approvers |
+| Acceptance criteria | 1. Every server endpoint denies by default without a granted permission (test). 2. Permission changes write audit events through WI-0011. 3. SoD conflicts from the matrix are refused. 4. The SoD matrix and role model are approved by the named approvers |
 | Blockers | Tier 4 (permission model, SoD matrix): approvers not named |
 
 ## WI-0013: Effective-dated rule tables
@@ -100,7 +100,7 @@ The ordering follows ADR-0001: skeleton → audit trail → access control → G
 |---|---|
 | Outcome | The rule-table mechanism: rule type, value, `effective_from` / `effective_to`, source citation; lookups by transaction date; fail-closed when no row applies (3.23, 5.12 #3) |
 | Requirements | REQ-CFG-001…003 |
-| Acceptance criteria (proposed) | 1. A lookup for a date with no effective row refuses with a reason (test). 2. Overlapping effective periods for the same rule are rejected. 3. Every row requires a source citation. 4. **No real rate is loaded** under this item: content is Tier 4 and needs the CPA |
+| Acceptance criteria | 1. A lookup for a date with no effective row refuses with a reason (test). 2. Overlapping effective periods for the same rule are rejected. 3. Every row requires a source citation. 4. **No real rate is loaded** under this item: content is Tier 4 and needs the CPA |
 
 ## WI-0014: Chart of accounts
 
@@ -140,7 +140,7 @@ The ordering follows ADR-0001: skeleton → audit trail → access control → G
 |---|---|
 | Outcome | A read-only trial balance per period from posted entries, through the read-only reporting route |
 | Requirements | REQ-GL-010 |
-| Acceptance criteria (proposed) | 1. Total debits equal total credits for any period (test over seeded data). 2. Reads use the read-only route. 3. The figures tie to the posted journal lines |
+| Acceptance criteria | 1. Total debits equal total credits for any period (test over seeded data). 2. Reads use the read-only route. 3. The figures tie to the posted journal lines |
 
 ## WI-0019: Module loader
 

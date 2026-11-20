@@ -124,7 +124,7 @@ Roles are proposed by **position**. Write the person's name in the last column.
 
 | ID | Gap | Proposal | Decision |
 |---|---|---|---|
-| G7 | **No requirements or work items.** No BRD/SRS and no phase-1 work-item list with acceptance criteria. Standard §1 and §7 require these before substantial implementation | Claude drafts phase-1 work items (from P3) with `REQ-` IDs and acceptance criteria | **DRAFTED** 2026-11-20 (WI-0002): `docs/continuity/work-items.md`, `docs/requirements/BRD-phase1.md`, `SRS-phase1.md`. Awaiting owner confirmation |
+| G7 | **No requirements or work items.** No BRD/SRS and no phase-1 work-item list with acceptance criteria. Standard §1 and §7 require these before substantial implementation | Claude drafts phase-1 work items (from P3) with `REQ-` IDs and acceptance criteria | **Work items CONFIRMED** (APR-0008, 2026-11-20). BRD/SRS still DRAFT, awaiting sign-off |
 | G8 | **`CLAUDE.md` rules aren't enforced automatically** | Add Claude Code hooks that (a) block edits to `.claude/skills/*/references/` and the two pinned source documents, and (b) remind Claude to append a checkpoint at session end. CI checks follow P4 | |
 | G9 | **The skills can't be rebuilt reliably.** The section-split script and section-to-skill mapping exist only in a temporary folder that a reboot can wipe. P7 depends on them | Save **`tools/skills/`** in the project: split script, `mapping.txt`, checksum check | |
 | G10 | **Only 1 of 14 skills independently reviewed.** The other 13 haven't been checked by anyone but their authoring agent. Some examples use made-up class names without an "illustrative" label, so Claude could treat them as rules | Review pass over the 13: label every example *illustrative*; check the rules against their source sections | |
@@ -264,6 +264,17 @@ P1 only needs names. P3 and P6 are recorded decisions with no work attached. P9 
 | Not covered | §4 retention and §1.4 integrity/availability ratings (Tier 4: external CPA); DPO and data-owner sign-off |
 | Date and time (ISO 8601 with offset) | 2026-11-20 (answer to the approval question: "Owner approval, §1–3 only") |
 | Conditions | Evidence E1 (chat). Conditional on DPO and data-owner sign-off once named (profile §5, §29). Basis: research report `reports/PH CAS data classification standards.md` |
+
+### APR-0008: phase-1 work-item map
+
+| Field | Value |
+|---|---|
+| approval_id | APR-0008 |
+| Approver name / role | Marlon Sayson, project owner (P1) |
+| Items confirmed | WI-0003 to WI-0019 in `docs/continuity/work-items.md`: scope, dependencies, ADR-0001 order, acceptance criteria |
+| Not covered | Tier 4 content inside the items (CPA / named approvers); the detailed WI-0003 migration plan (confirmed separately before files move); the BRD/SRS sign-offs |
+| Date and time (ISO 8601 with offset) | 2026-11-20 (chat message "confirm WI-0003 to WI-0019") |
+| Conditions | Evidence E1 (chat). Partly resolves G7 (work items); the requirements documents remain DRAFT |
 
 ## Sources (for P7 and G3)
 - Forvis Mazars, BIR RMC 68-2024 (revised Quarterly VAT Return 2550Q): https://forvismazars.com/ph/en/insights/tax-alerts/bir-rmc-68-2024

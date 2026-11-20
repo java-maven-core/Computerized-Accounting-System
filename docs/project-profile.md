@@ -118,8 +118,8 @@ Holders below were confirmed **by position** under APR-0001 (PROP-0001 P1). The 
 | Accountable project/product owner | Project owner | Marlon Sayson | |
 | Technical/architecture owner | Project owner, until a second developer joins | Marlon Sayson | Single-developer adaptation (3.27 #7) |
 | Security owner | Project owner, plus an **external pentest before BIR accreditation** | Marlon Sayson | Pentest vendor and budget pending (G12) |
-| Privacy/data-protection owner (DPO, RA 10173) | A company officer **outside IT** (e.g. HR or compliance head) | PENDING | |
-| Data owner and migration approver | Company finance head | PENDING | |
+| Privacy/data-protection owner (DPO, RA 10173) | A company officer **outside IT** (e.g. HR or compliance head) | Michael Cuison | Named by the project owner 2026-11-20. Registration of the DPO with the NPC (Circular 2022-04) not yet confirmed |
+| Data owner and migration approver | Company finance head | Rex Adversalo | Named by the project owner 2026-11-20 |
 | **Accounting-rule approver (external CPA)** | External CPA, **to be engaged** | PENDING | Domain veto on money rules (5.12 #7). **Until named, all Tier 4 work is BLOCKED** |
 | Test/quality approver | External CPA for money rules; project owner for everything else | CPA: PENDING; everything else: Marlon Sayson | |
 | Release/deployment authority | Company management (owner or general manager), not the developer | PENDING | Also owns the accredited-version tag (5.1, 3.86) |
@@ -280,7 +280,7 @@ A NOT YET BASELINED target is not a gate, and must not be presented as verified 
 
 Usage limits and low system memory (7.8 GB machine) interrupted the runs repeatedly. Details and the patched Windows-safe eval script are in `docs/evidence/skill-trigger-evals/` |
 | ISS-008 | No conformance suite (§22) | The baseline can't be shown to be followed | **PARTLY ADDRESSED** 2026-11-20 (WI-0002): 14 fixtures + 1 negative control drafted in `docs/conformance/`; no evaluator, so still NOT_RUN |
-| DEC-PENDING | §5 names still missing: DPO, finance head, external CPA, release authority (management), module process owners; escalation path; GitHub repo creation and push; Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 (APR-0002); P4 (APR-0003, executed). P8 and P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |
+| DEC-PENDING | §5 names still missing (DPO and finance head named 2026-11-20): external CPA, release authority (management), module process owners; escalation path; GitHub repo creation and push; Python (P9); starter-code fixes (P8) | Approvals by named roles; Tier 4 work | P1–P3 CONFIRMED (APR-0001); P5–P7 (APR-0002); P4 (APR-0003, executed). P8 and P9 PENDING in `docs/proposals/PROP-0001-adoption-and-gaps.md` |
 | ISS-011 | Target repo structure: `REPO-MAP.md` written (2026-11-16). Shared core under `platform/`; one folder per module under `modules/`, each split into `-contract` / `-server` / `-client` (owner decision); modules plugged into `apps/` after their DoD | Governs where every future file goes (3.28) | **RESOLVED** 2026-11-20 (APR-0006): map approved by the owner. G1 already resolved (ADR-0002, option A) |
 | ISS-012 | `cas-desktop/` doesn't follow `REPO-MAP.md` yet (single app, `com.cas.model` / `.controller` / `.view`) | Code drifts further from the map with every change made in the old layout | OPEN: map approved (APR-0006); the migration is a separate mapped change still to be planned and confirmed (3.28 #5). P8 is on hold |
 | ISS-013 | `JournalEntryView.fxml` uses `<GridPane>` (line 44) but has no `<?import javafx.scene.layout.GridPane?>`. FXMLLoader rejects unknown element types | The Journal Entry screen most likely fails to load, so `javafx:run` would fail at startup. **NOT VERIFIED**: the app has never been launched | OPEN: one-line fix; belongs with the starter-code work (P8, on hold) or the cas-desktop migration (ISS-012) |

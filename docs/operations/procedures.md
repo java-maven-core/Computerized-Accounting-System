@@ -82,4 +82,4 @@ Migration, retry and replay, backup, recovery, release and emergency procedures 
 - Personal-data breaches follow RA 10173's **72-hour** notification rule (5.6; verify against the NPC rules).
 - The DPO leads.
 
-**BLOCKED:** the DPO isn't named, and the procedure is unwritten.
+**BLOCKED:** the procedure is unwritten. The DPO (Michael Cuison, named 2026-11-20) is to own and approve it.

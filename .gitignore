@@ -16,6 +16,7 @@ target/
 .idea/
 *.iml
 .vscode/
+*.code-workspace
 nbproject/
 nbactions.xml
 .settings/
